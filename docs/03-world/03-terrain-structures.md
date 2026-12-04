@@ -13,7 +13,7 @@ There are two kinds:
 2. Open the [build tools](../01-building/00-advanced-building.md#copy--paste), click **Copy** and drag a box around the build, then click **Save** and give the template a name. It is saved as a `.smtpl` file in your `templates` folder.
 3. From the main menu, open **Tools and Mods** → **Structure Workshop** and click **Import template (.smtpl)...**. Pick your template and choose a name for the structure.
 4. Check it in the 3D preview. If it has spawn points or loot boxes, set what they do on the right and click **Save**.
-5. To make it spawn on planets, click **Copy planet feature** and paste the line into a planet type (see [Putting structures on planets](#putting-structures-on-planets)).
+5. To make it spawn on planets, click **Copy planet feature** and paste the line into the `SURFACE_SCATTER` step of a planet type (see [Putting structures on planets](#putting-structures-on-planets)).
 
 ## The special blocks
 
@@ -106,7 +106,34 @@ Structures spawn where a planet type lists them as a **feature**. Click **Copy p
 <Feature key="contest_desert_town" type="contest/desert_town" chance="0.0000038" spacing="256"/>
 ```
 
-Paste it inside the `<Features>` section of a planet type. Put your own planet files in `customPlanetConfig/planets/`, not in `data/config/planets/`, so updates don't overwrite them. `data/config/customPlanetConfigHOWTO.txt` explains how to extend a built-in planet type.
+### Where the line goes
+
+Features are grouped into `<Step>` blocks inside `<Features>`. Your line must go **inside the `SURFACE_SCATTER` step**:
+
+- **Not directly under `<Features>`.** A feature outside any `<Step>` is silently ignored, so the structure never spawns.
+- **Not in `UNDERGROUND_ORES`.** That step rolls against every solid block underground. A multi-part structure there stops the planet type from loading.
+
+Put it first in the step. Trees and other spaced features compete for the same spots, and the first one listed wins.
+
+Don't edit the files in `data/config/planets/`, because updates overwrite them. Copy the planet file into `customPlanetConfig/planets/` and keep the same filename, then edit the copy. The copy replaces the built-in one. For example, to add a structure to normal terrestrial planets, copy `data/config/planets/terrestrial.xml` to `customPlanetConfig/planets/terrestrial.xml` and change its `SURFACE_SCATTER` step like this:
+
+```xml
+<Features>
+  <Step name="UNDERGROUND_ORES">
+    ...
+  </Step>
+
+  <Step name="SURFACE_SCATTER">
+    <Feature key="contest_desert_town" type="contest/desert_town" chance="0.0000038" spacing="256"/>
+    <!-- the existing trees, grass and rocks stay below -->
+    ...
+  </Step>
+</Features>
+```
+
+Each `key` must be unique within its step. Your copy doesn't get changes from game updates, so check the new `data/config/planets/` file after an update. `data/config/customPlanetConfigHOWTO.txt` has more on planet files.
+
+### Feature attributes
 
 | Attribute | Meaning |
 | -- | -- |
@@ -126,6 +153,8 @@ Run the admin command `/place_structure <name>`, e.g. `/place_structure contest/
 
 | Problem | Fix |
 | -- | -- |
+| The structure never spawns | The line must be inside `<Step name="SURFACE_SCATTER">`, not directly under `<Features>`. Also check that the file is in `customPlanetConfig/planets/` and that the `type` matches the Workshop name. |
+| The game hangs or the planet is full of the structure underground | The line is in the `UNDERGROUND_ORES` step. Move it to `SURFACE_SCATTER`. |
 | Parts of the structure are missing in game | It is bigger than 65 × 33 × 65. Make it smaller, or split it into a multi-part structure. |
 | Nothing spawns at a spawn point | The group has no **Type** set in the Workshop, or you saved the template before setting the block's group. |
 | A multi-part structure is only its start piece | The start piece has no joints, or no piece in use has a joint with the same tag. Check the tag report below the pieces table. |
