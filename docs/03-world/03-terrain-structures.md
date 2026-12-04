@@ -147,7 +147,7 @@ A multi-part structure only generates on the surface, and needs `spacing` of at 
 
 ## Testing in game
 
-Run the admin command `/place_structure <name>`, e.g. `/place_structure contest/ruin`. It loads the structure into paste mode with all of its special blocks still visible, so you can place it and check it. To change it, edit it there, copy and save it as a template again, and import it again under the same name.
+Run the admin command `/place_structure` with no name to list every structure you can place. Then run `/place_structure <name>` with a name from that list, e.g. `/place_structure contest/ruin`. Use the path without `.smd3`, including any folder. Press **Tab** to complete the name, like other commands. A multi-part structure can't be placed whole: place its pieces one at a time, e.g. `/place_structure contest/desert_town/plaza`. It loads the structure into paste mode with all of its special blocks still visible, so you can place it and check it. To change it, edit it there, copy and save it as a template again, and import it again under the same name.
 
 ## Troubleshooting
 
@@ -155,6 +155,8 @@ Run the admin command `/place_structure <name>`, e.g. `/place_structure contest/
 | -- | -- |
 | The structure never spawns | The line must be inside `<Step name="SURFACE_SCATTER">`, not directly under `<Features>`. Also check that the file is in `customPlanetConfig/planets/` and that the `type` matches the Workshop name. |
 | The game hangs or the planet is full of the structure underground | The line is in the `UNDERGROUND_ORES` step. Move it to `SURFACE_SCATTER`. |
+| `/place_structure` says there's no structure with that name | Run `/place_structure` on its own to list the names. Include the folder, and leave off `.smd3`. |
+| The log says `unknown structure type` | The feature's `type` doesn't match any structure, so it's skipped. Use the name exactly as the Workshop lists it, including the folder, e.g. `type="City/City spawning platform core"`. For a multi-part structure, use its folder name. **Copy planet feature** gets it right for you. |
 | Parts of the structure are missing in game | It is bigger than 65 × 33 × 65. Make it smaller, or split it into a multi-part structure. |
 | Nothing spawns at a spawn point | The group has no **Type** set in the Workshop, or you saved the template before setting the block's group. |
 | A multi-part structure is only its start piece | The start piece has no joints, or no piece in use has a joint with the same tag. Check the tag report below the pieces table. |
