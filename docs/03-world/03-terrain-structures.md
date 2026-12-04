@@ -17,7 +17,7 @@ There are two kinds:
 
 ## The special blocks
 
-Four blocks only make sense in a structure. All of them are in the creative inventory.
+Five blocks only make sense in a structure. All of them are in the creative inventory.
 
 | Block | What it does when the structure generates |
 | -- | -- |
@@ -25,6 +25,7 @@ Four blocks only make sense in a structure. All of them are in the creative inve
 | **Structure Spawn Point** | Isn't placed. Spawns NPCs or creatures there instead. Each spawn point has a **group** (0–31), and you set what each group spawns in the Workshop. |
 | **Loot Box** | A chest that fills itself from a loot table. Each loot box has a group (0–31), and you pick a loot table per group in the Workshop. A group with no table uses the default chest loot. |
 | **Module Joint** | Isn't placed. Marks where pieces of a multi-part structure connect. Each joint has a **connector tag** (0–31). |
+| **Air Placeholder** | Becomes air, clearing any ground or stone there. Empty space in your build is normally left alone, so use it for a few hollow spots, like a cave mouth in a rock pile. To hollow out a whole buried building, turn on **Clear area** instead (see the Structure page). |
 
 To set a spawn point's group or a joint's tag, look at the block in creative mode and press **Activate** (`R` by default). Loot boxes have a **Set Loot Group** button in their inventory panel instead (creative mode only).
 
@@ -52,7 +53,9 @@ The header shows the structure's size and block count, and any joint tags it has
   - **Role**: `OUTFITTER` turns a `CHARACTER` into an equipment shopkeeper.
 - **Loot boxes** lists the loot groups in use. Pick a loot table for each, or leave it blank for the default chest loot.
 
-Click **Save** to save both tables. To change the build itself, edit it in game, save the template again and import it again under the same name.
+- **Clear area**: every empty cell inside the structure's box becomes air when it is placed, so a building buried in a hillside or underground comes out hollow and walkable. Leave it off for trees, rocks and anything that sits on a slope: with it on, they would cut a box-shaped hole in the ground around them. For a multi-part structure, set it on each piece that needs it.
+
+Click **Save** to save the tables and Clear area. To change the build itself, edit it in game, save the template again and import it again under the same name.
 
 ## Multi-part structures
 
@@ -81,6 +84,7 @@ A multi-part structure grows from one **start piece**. Each Module Joint on a pl
 | **Max modules** | Stop growing after this many pieces. |
 | **Max depth** | Stop growing this many connections away from the start piece. |
 | **Max radius** | No piece reaches further than this many blocks from the start (16–256). |
+| **Max step** | How far a piece that follows the ground may step up or down from the piece it joins (0–16, default 1). |
 
 For each piece:
 
@@ -89,14 +93,18 @@ For each piece:
 | **Use** | Whether the piece can be picked at all. |
 | **Weight** | How often it gets picked compared to other pieces that fit the same joint. A street with weight 10 is picked twice as often as a house with weight 5. |
 | **Terminator** | Only used to close off joints that are left open when growth stops, like a street end or a wall. Terminators are never used to keep growing. |
-| **Follows ground** | The piece bends to follow the terrain column by column, instead of sitting level. Turn it on for streets, paths and walls, and leave it off for buildings. A building attached to a street sits at the street's height where they join. |
+| **Follows ground** | The piece stays flat but settles onto the terrain under it, stepping up or down by at most **Max step** from the piece it joins. Turn it on for streets, paths and walls, and leave it off for buildings. A building attached to a street sits at the street's height where they join. |
 | **Joint tags** | The tags this piece's joints use. |
+
+#### Slopes and stairs
+
+A flat street only fits where the ground under its joints and its middle is within about **Max step** of where it would sit. On a steeper slope it is refused, and the street ends there. To let streets climb hills, add **stairs** or a **ramp**: a piece with **Follows ground** on whose two street joints sit at different heights, with its floor rising between them. It is checked against the ground the same way, so it only gets used where the slope matches it, in either direction. Give it a lower weight than plain streets so it shows up only where it's needed.
 
 Below the table, the Workshop checks your tags. If a joint's tag has no piece in use that fits it, that joint will always stay open, and the check tells you which pieces have it.
 
 ### Test generate
 
-**Test generate** saves your settings, grows one layout on flat ground and shows it in the preview. Click it again for a different layout. In the real game, each spot on a planet gets its own layout, and pieces that follow the ground bend with the terrain.
+**Test generate** saves your settings, grows one layout on flat ground and shows it in the preview. Click it again for a different layout. In the real game, each spot on a planet gets its own layout, and pieces that follow the ground settle onto the terrain.
 
 ## Putting structures on planets
 
@@ -163,3 +171,5 @@ Run the admin command `/place_structure` with no name to list every structure yo
 | Streets end in open air | Add a **Terminator** piece (a street end) with the street's tag. |
 | The planet type fails to load after adding a multi-part structure | Raise `spacing` to at least 4 × **Max radius**. The error message gives the number. |
 | Floating or buried structures | Use `yOffset` on the feature, and Terrain Placeholder for foundations. |
+| A buried structure is full of stone inside | Turn on **Clear area** for it on the Structure page, or fill its rooms with Air Placeholder. |
+| Streets stop at hills | The slope is steeper than **Max step** allows. Add a stairs or ramp piece, or raise **Max step**. |
