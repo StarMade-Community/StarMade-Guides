@@ -72,7 +72,7 @@ A multi-part structure grows from one **start piece**. Each Module Joint on a pl
 
 - Put a Module Joint **on the outer edge of the piece**, facing **outwards**, where another piece should attach.
 - When two pieces connect, their two joints end up in the **same block**, facing opposite ways. So the pieces overlap by that one block row at the seam.
-- Joints are never placed in the world; that block stays empty. Put joints where an opening belongs anyway: in a doorway, or one block above a road surface.
+- Joints are never placed in the world. What goes in their block instead is the **Joints** setting: by default the block behind the joint, inside its own piece. So a joint set into a road deck becomes deck, and a joint in a doorway, with air behind it, stays open.
 - Joints should face sideways. Pieces are only ever turned around the vertical axis, never tipped over. An up-facing joint can still connect to a down-facing one, for stacking.
 - Use tags to say what goes where. For example: tag `1` on street ends, so streets connect to streets, and tag `2` on the sides of streets and on house doors, so houses line the streets.
 
@@ -88,6 +88,7 @@ A multi-part structure grows from one **start piece**. Each Module Joint on a pl
 | **Stairs** | Smooths the one-block ledges that pieces following the ground leave on slopes. **wedge** puts a wedge of the floor's own block at each ledge, **slab** a half slab. A block with no wedge falls back to its half slab, and a block with neither keeps the ledge. Default **off**. See [Slopes and stairs](#slopes-and-stairs). |
 | **Settle** | Where a piece that follows the ground comes to rest on a slope. **average** (the default) sits it on the average height of the ground under it, so its downhill side floats. **lowest** sits it on the lowest ground under it, so nothing floats and its uphill side sinks into the slope instead. |
 | **Skirt** | Tick **Fill under pieces** to build the ground up under every piece, so nothing is left hanging over a gap. **taper** is how many blocks out from each piece the filled ground slopes back down (one block down per block out). Off by default. See [Gaps under pieces](#gaps-under-pieces). |
+| **Joints** | What goes where a joint block was. **auto** (the default) copies the block behind the joint, inside its piece, or the most common block beside it if there is none behind; a joint with nothing around it leaves its block empty. **empty** always leaves it empty. Type a block id (or a block name such as `GRASS`) to put that block there. |
 
 For each piece:
 
@@ -112,7 +113,7 @@ A piece that follows the ground sits on the layer at the bottom of the columns u
 A flat piece on a slope still sits level, so with **Settle** on **average** its downhill side ends up above the ground. There are two ways to close that gap:
 
 - **Settle: lowest** drops the piece until nothing floats, and its uphill side goes into the slope. This suits low pieces such as plazas and streets.
-- **Skirt** builds the ground up under the piece with the planet's surface block, up to the layer the piece sits on, and slopes it back down around the piece over **taper** blocks. This suits raised pieces and buildings, which would rather stand on a mound than be half buried. The skirt only fills empty space, never water, and fills at most 32 blocks deep, so a piece hanging over a cliff keeps its gap.
+- **Skirt** builds the ground up under the piece, up to the layer the piece sits on, and slopes it back down around the piece over **taper** blocks. This suits raised pieces and buildings, which would rather stand on a mound than be half buried. The skirt only fills empty space, never water, and fills at most 32 blocks deep, so a piece hanging over a cliff keeps its gap. Each filled column is topped with the ground's own top block (grass, sand, snow) with what lies under it (soil, rock) below, and the grass it covers turns to soil.
 
 You can use both at once. The skirt then only has to fill what is left.
 
@@ -179,7 +180,8 @@ The structure loads into paste mode. Use the build action to place it, and it is
 - A multi-part layout settles onto the terrain, with its stairs and skirt.
 - Terrain Placeholders become the ground block that is there.
 - Air Placeholders and the empty/not-empty placement rules apply.
-- Joints are left out, and spawn points and loot boxes get their NPCs and loot.
+- Joints get what the **Joints** setting puts there, and spawn points and loot boxes get their NPCs and loot.
+- Trees with any block inside a piece's space (or just above it) are cut down whole, trunk and canopy. A tree trunk rooted in the ground is filled back with ground, so no pit is left. When a planet generates a multi-part structure, it keeps trees off the site in the first place.
 
 The paste preview still shows the layout as authored, so the result can sit a little higher or lower than the preview.
 
