@@ -85,6 +85,9 @@ A multi-part structure grows from one **start piece**. Each Module Joint on a pl
 | **Max depth** | Stop growing this many connections away from the start piece. |
 | **Max radius** | No piece reaches further than this many blocks from the start (16–256). |
 | **Max step** | How far a piece that follows the ground may step up or down from the piece it joins (0–16, default 1). |
+| **Stairs** | Smooths the one-block ledges that pieces following the ground leave on slopes. **wedge** puts a wedge of the floor's own block at each ledge, **slab** a half slab. A block with no wedge falls back to its half slab, and a block with neither keeps the ledge. Default **off**. See [Slopes and stairs](#slopes-and-stairs). |
+| **Settle** | Where a piece that follows the ground comes to rest on a slope. **average** (the default) sits it on the average height of the ground under it, so its downhill side floats. **lowest** sits it on the lowest ground under it, so nothing floats and its uphill side sinks into the slope instead. |
+| **Skirt** | Tick **Fill under pieces** to build the ground up under every piece, so nothing is left hanging over a gap. **taper** is how many blocks out from each piece the filled ground slopes back down (one block down per block out). Off by default. See [Gaps under pieces](#gaps-under-pieces). |
 
 For each piece:
 
@@ -93,18 +96,31 @@ For each piece:
 | **Use** | Whether the piece can be picked at all. |
 | **Weight** | How often it gets picked compared to other pieces that fit the same joint. A street with weight 10 is picked twice as often as a house with weight 5. |
 | **Terminator** | Only used to close off joints that are left open when growth stops, like a street end or a wall. Terminators are never used to keep growing. |
-| **Follows ground** | The piece stays flat but settles onto the terrain under it, stepping up or down by at most **Max step** from the piece it joins. Turn it on for streets, paths and walls, and leave it off for buildings. A building attached to a street sits at the street's height where they join. |
+| **Follows ground** | The piece settles onto the terrain under it, stepping up or down by at most **Max step** from the piece it joins. A piece with exactly two joints (a street) becomes a ramp: the end that joins stays put and the far end moves toward the ground, so the street climbs or drops by up to **Max step**. Any other piece (a crossing, a plaza) stays flat and moves as a whole. Turn it on for streets, paths and walls, and leave it off for buildings. A building attached to a street sits at the street's height where they join. |
 | **Joint tags** | The tags this piece's joints use. |
 
 #### Slopes and stairs
 
 A flat street only fits where the ground under its joints and its middle is within about **Max step** of where it would sit. On a steeper slope it is refused, and the street ends there. To let streets climb hills, add **stairs** or a **ramp**: a piece with **Follows ground** on whose two street joints sit at different heights, with its floor rising between them. It is checked against the ground the same way, so it only gets used where the slope matches it, in either direction. Give it a lower weight than plain streets so it shows up only where it's needed.
 
+A street that ramps rises one block at a time, so its floor has a ledge every few blocks. Set **Stairs** to **wedge** to fill each ledge with a wedge of the floor's own block, so the street becomes a smooth ramp you can walk up. Stairs also go where a flat piece and the piece next to it ended up one block apart. They only go on the walkable floor: the floor is the layer the joints sit in or stand on, and a cell counts as walkable only if nothing is built on it, so railings and walls never get stairs. Ledges higher than one block are left as they are.
+
+#### Gaps under pieces
+
+A piece that follows the ground sits on the layer at the bottom of the columns under its joints and its middle. That layer goes into the top block of the ground. For a raised piece, such as a walkway on pillars or a platform, those columns often only reach down to the deck. The piece then sinks until its deck is in the ground and buries its own pillars. Put a **Terrain Placeholder** at the bottom of each of those columns, level with the pillar feet. That moves the ground line down to the feet, and in the world the placeholder just becomes the planet's surface block.
+
+A flat piece on a slope still sits level, so with **Settle** on **average** its downhill side ends up above the ground. There are two ways to close that gap:
+
+- **Settle: lowest** drops the piece until nothing floats, and its uphill side goes into the slope. This suits low pieces such as plazas and streets.
+- **Skirt** builds the ground up under the piece with the planet's surface block, up to the layer the piece sits on, and slopes it back down around the piece over **taper** blocks. This suits raised pieces and buildings, which would rather stand on a mound than be half buried. The skirt only fills empty space, never water, and fills at most 32 blocks deep, so a piece hanging over a cliff keeps its gap.
+
+You can use both at once. The skirt then only has to fill what is left.
+
 Below the table, the Workshop checks your tags. If a joint's tag has no piece in use that fits it, that joint will always stay open, and the check tells you which pieces have it.
 
 ### Test generate
 
-**Test generate** saves your settings, grows one layout on flat ground and shows it in the preview. Click it again for a different layout. In the real game, each spot on a planet gets its own layout, and pieces that follow the ground settle onto the terrain.
+**Test generate** saves your settings, grows one layout on flat ground and shows it in the preview. Click it again for a different layout. In the real game, each spot on a planet gets its own layout, and pieces that follow the ground settle onto the terrain. Stairs, Settle and Skirt only change anything on uneven ground, so you see them in the game, not in the test.
 
 ## Putting structures on planets
 
@@ -151,7 +167,7 @@ Each `key` must be unique within its step. Your copy doesn't get changes from ga
 | `biome` | Optional. Only spawn in this biome. |
 | `yOffset` | Optional. Raise (positive) or sink (negative) the structure, e.g. `-3` to bury a foundation. |
 
-A multi-part structure only generates on the surface, and needs `spacing` of at least 4 × its **Max radius** so neighbouring ones can't overlap. The planet type refuses to load otherwise, and the error tells you the spacing it needs.
+A multi-part structure only generates on the surface, and needs `spacing` of at least 4 × its reach so neighbouring ones can't overlap. Its reach is its **Max radius**, plus the **Skirt** taper if the skirt is on. The planet type refuses to load otherwise, and the error tells you the spacing it needs.
 
 ## Testing in game
 
@@ -169,7 +185,10 @@ Run the admin command `/place_structure` with no name to list every structure yo
 | Nothing spawns at a spawn point | The group has no **Type** set in the Workshop, or you saved the template before setting the block's group. |
 | A multi-part structure is only its start piece | The start piece has no joints, or no piece in use has a joint with the same tag. Check the tag report below the pieces table. |
 | Streets end in open air | Add a **Terminator** piece (a street end) with the street's tag. |
-| The planet type fails to load after adding a multi-part structure | Raise `spacing` to at least 4 × **Max radius**. The error message gives the number. |
+| The planet type fails to load after adding a multi-part structure | Raise `spacing` to at least 4 × **Max radius** (plus the **Skirt** taper). The error message gives the number. |
 | Floating or buried structures | Use `yOffset` on the feature, and Terrain Placeholder for foundations. |
+| Pieces of a multi-part structure float over slopes | Set **Settle** to **lowest**, or turn on **Skirt**. See [Gaps under pieces](#gaps-under-pieces). |
+| Raised pieces (walkways, platforms) are sunk to their deck | Put a Terrain Placeholder at the bottom of the columns under their joints and middle, level with the pillar feet. See [Gaps under pieces](#gaps-under-pieces). |
+| Ramped streets have ledges | Set **Stairs** to **wedge** or **slab**. The floor's block needs a wedge or slab version. |
 | A buried structure is full of stone inside | Turn on **Clear area** for it on the Structure page, or fill its rooms with Air Placeholder. |
 | Streets stop at hills | The slope is steeper than **Max step** allows. Add a stairs or ramp piece, or raise **Max step**. |
