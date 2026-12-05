@@ -171,7 +171,19 @@ A multi-part structure only generates on the surface, and needs `spacing` of at 
 
 ## Testing in game
 
-Run the admin command `/place_structure` with no name to list every structure you can place. Then run `/place_structure <name>` with a name from that list, e.g. `/place_structure contest/ruin`. Use the path without `.smd3`, including any folder. Press **Tab** to complete the name, like other commands. A multi-part structure can't be placed whole: place its pieces one at a time, e.g. `/place_structure contest/desert_town/plaza`. It loads the structure into paste mode with all of its special blocks still visible, so you can place it and check it. To change it, edit it there, copy and save it as a template again, and import it again under the same name.
+Run the admin command `/place_structure` with no name to list every structure you can place. Then run `/place_structure <name>` with a name from that list, e.g. `/place_structure contest/ruin`. Use the path without `.smd3`, including any folder. Press **Tab** to complete the name, like other commands. A multi-part structure name places one random layout of it; run the command again for another. You can also place a single piece, e.g. `/place_structure contest/desert_town/plaza`.
+
+The structure loads into paste mode. Use the build action to place it, and it is placed **the way the planet would generate it**:
+
+- A single structure drops onto the ground under where you put it.
+- A multi-part layout settles onto the terrain, with its stairs and skirt.
+- Terrain Placeholders become the ground block that is there.
+- Air Placeholders and the empty/not-empty placement rules apply.
+- Joints are left out, and spawn points and loot boxes get their NPCs and loot.
+
+The paste preview still shows the layout as authored, so the result can sit a little higher or lower than the preview.
+
+To check or edit the structure itself, add `true` after the name, e.g. `/place_structure contest/ruin true`. It is then stamped exactly as authored, with every special block still visible. To change it, edit it there, copy and save it as a template again, and import it again under the same name.
 
 ## Troubleshooting
 
