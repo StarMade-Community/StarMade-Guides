@@ -79,6 +79,18 @@ When triggered by logic, there is a **500 ms cooldown** between executions to pr
 | Activate AI | Explicitly set AI on or off |
 | Target Type | Set what the AI targets: Any, Selected Target, Stations, Ships, Missiles, Astronauts, Asteroids |
 | Type | Set AI behavior: Ship, Fleet, Turret |
+| Target Priority | How the AI picks among valid targets |
+| Keep Target | Whether it keeps its target until it is lost |
+| Minimum Range / Maximum Range | Its engagement range (Auto = weapon range) |
+| Toggle Focus Group | Turn a focus-fire block group on or off |
+| Combat Movement | Auto, Orbit, Hold, Line or Broadside |
+| Stance | Balanced, Defensive or Aggressive: when it retreats |
+| Engagement Range | Auto, Kite or Brawl |
+| Evasion | Auto or Off |
+| Support Allies | Whether it helps struggling allies and retreats to repair ships |
+| Support Role | Auto, Repair or Combat |
+
+See [Ship & Turret AI](../02-ships/10-ship-ai.md#the-ai-panel) for what each setting does.
 
 #### Reactor
 
@@ -123,6 +135,41 @@ Any block that can dock to a rail can be controlled:
 | Set Powered | Control power transfer to the docked entity |
 | Toggle Powered | Flip power transfer state |
 | Reset Rail | Reset turret to its default position and rotation |
+
+#### Jump Drive Computer
+
+| Command | Effect |
+|---------|--------|
+| Jump | Jump (to the coordinates on a linked display, the waypoint, or straight ahead) |
+| Jump To Sector | Jump toward a sector, as far as the drive reaches |
+| Set Auto-Charge | Turn automatic charging on or off |
+
+#### Jump Inhibitor Computer / Stealth Computer
+
+| Command | Effect |
+|---------|--------|
+| Set Inhibitor / Set Stealth | Turn it on or off |
+| Toggle Inhibitor / Toggle Stealth | Flip it |
+
+#### Thrusters and Repulsors
+
+Link to a Thruster Module or Repulsor:
+
+| Command | Effect |
+|---------|--------|
+| Set Thrust Balance | Bias thrust toward one axis, or spread it evenly |
+| Set Rotation Balance | Trade linear thrust against turning power |
+| Set Hover Ride Height | How high repulsors hold the craft above the surface |
+| Set Hover Drag | How hard repulsors slow the craft as it speeds up over a surface |
+| Set Hover Slope Follow | Bank with the ground, or stay level |
+
+#### Fleet Console
+
+Orders for the console's fleet: Run / Pause Route, Toggle Route, Recall Fleet, Move Fleet To Sector, Attack Sector, Defend This Sector and Idle Fleet. See [Cargo Routes](../05-ai-and-fleets/02-cargo-routes.md#command-module-orders).
+
+#### Anything Else That Switches On and Off
+
+Doors, lights, logic blocks, Fleet Stations and other blocks that can be switched on and off take **Set Active** and **Toggle Active**.
 
 ### Use Cases
 

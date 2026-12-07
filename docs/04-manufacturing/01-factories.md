@@ -118,6 +118,14 @@ When viewing the crafting graph through a Factory Manager, nodes are color-coded
 | Blue | Resource is partially available |
 | Red | Resource is missing or insufficient |
 
+## Unloaded Production
+
+Factories keep working when nobody is near. A station or ship that unloads carries on producing, and storage pulls keep moving items between its storage blocks, as if it were still loaded. When it loads again, everything it made while unloaded is there. [Cargo routes](../05-ai-and-fleets/02-cargo-routes.md) keep running the same way.
+
+- Time the server is off doesn't count.
+- It only runs while someone is around to benefit: a member of the station's faction (or its owner, without a faction) must have been online within the last **48 hours** (`OFFLINE_PRODUCTION_ACTIVE_HOURS` in `server.cfg`; 0 turns unloaded production off).
+- When that runs out, everyone it affects gets a **Production stopped** mail. Production starts again when one of you logs in.
+
 ## Tips
 
 - **Power matters.** A factory without power stalls. Build a sufficiently large reactor in order to supply your factory.

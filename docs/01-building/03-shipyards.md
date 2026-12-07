@@ -33,6 +33,8 @@ Assuming that all the necessary materials to construct a loaded ship design is p
 
 Shipyards can also be used to repair damaged ships or update mass-produced ships to a new standard design. This is done through a function of the Shipyard Computer, which basically deconstructs the ship and reconstructs it according to the *loaded* design. This design does not have to bear any resemblance to the original ship. Note that, since repairing completely deconstructs the ship and rebuilds it, it resets any saved hotbar configurations. A less destructive Ship repairing solution would be to use an [Atrotech Beam](../02-ships/07-weapons-and-effects.md#astrotech-beam) instead.
 
+Whole fleets can be sent to a shipyard to be repaired one ship at a time, without anyone at the controls. See [Shipyard Repairs](../05-ai-and-fleets/03-shipyard-repairs.md).
+
 ## Deconstructing Ships
 
 The Shipyard Computer can be used to deconstruct a docked ship and save it to a design, or simply deconstruct it without saving any design. This can be used to rapidly disassemble unused AI fleets or drones.
