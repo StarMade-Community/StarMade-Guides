@@ -10,7 +10,7 @@ There are two kinds:
 ## Quick start
 
 1. In creative mode, build your structure on a flat area of a planet.
-2. Open the [build tools](../01-building/00-advanced-building.md#copy--paste), click **Copy** and drag a box around the build, then click **Save** and give the template a name. It is saved as a `.smtpl` file in your `templates` folder.
+2. Open the [build tools](../01-building/00-advanced-building.md#selection), click **Copy** and drag a box around the build, then click **Save** and give the template a name. It is saved as a `.smtpl` file in your `templates` folder.
 3. From the main menu, open **Tools and Mods** → **Structure Workshop** and click **Import template (.smtpl)...**. Pick your template and choose a name for the structure.
 4. Check it in the 3D preview. If it has spawn points or loot boxes, set what they do on the right and click **Save**.
 5. To make it spawn on planets, click **Copy planet feature** and paste the line into the `SURFACE_SCATTER` step of a planet type (see [Putting structures on planets](#putting-structures-on-planets)).
