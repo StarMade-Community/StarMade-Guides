@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ai-and-fleets/cargo-routes" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Cargo Routes | StarMade Guides</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://starmade-community.github.io/StarMade-Guides/pre/ai-and-fleets/cargo-routes/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Cargo Routes | StarMade Guides"><meta data-rh="true" name="description" content="A cargo route sends a fleet around your stations on its own: it flies to each stop, docks, waits for cargo to move, and moves on. Ships load and unload through cargo rails, so you decide what moves with ordinary storage pull filters. Routes keep running while nobody is around (see Unloaded Routes)."><meta data-rh="true" property="og:description" content="A cargo route sends a fleet around your stations on its own: it flies to each stop, docks, waits for cargo to move, and moves on. Ships load and unload through cargo rails, so you decide what moves with ordinary storage pull filters. Routes keep running while nobody is around (see Unloaded Routes)."><link data-rh="true" rel="canonical" href="https://starmade-community.github.io/StarMade-Guides/pre/ai-and-fleets/cargo-routes/"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/ai-and-fleets/cargo-routes/" hreflang="en"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/ai-and-fleets/cargo-routes/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cargo Routes","item":"https://starmade-community.github.io/StarMade-Guides/pre/ai-and-fleets/cargo-routes"}]}</script><link rel="stylesheet" href="/StarMade-Guides/pre/assets/css/styles.1828d92d.css">
+<script src="/StarMade-Guides/pre/assets/js/runtime~main.6dcd2f0a.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/main.abc4d9dd.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/StarMade-Guides/pre/"><b class="navbar__title text--truncate">StarMade Guides</b></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Pre-release</a><ul class="dropdown__menu"><li><a href="https://starmade-community.github.io/StarMade-Guides/release/" target="_self" rel="noopener noreferrer" class="dropdown__link">Release<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li><a href="https://starmade-community.github.io/StarMade-Guides/pre/" target="_self" rel="noopener noreferrer" class="dropdown__link">Pre-release<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><a href="https://github.com/StarMade-Community/StarMade-Guides" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/getting-started/introduction/"><span class="categoryLinkLabel_W154">Getting Started</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/building/advanced-building/"><span class="categoryLinkLabel_W154">Building</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/ships/ship-basics/"><span class="categoryLinkLabel_W154">Ships</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/world/navigation/"><span class="categoryLinkLabel_W154">World</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/manufacturing/crafting-basics/"><span class="categoryLinkLabel_W154">Manufacturing</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/StarMade-Guides/pre/ai-and-fleets/ai-systems/"><span class="categoryLinkLabel_W154">AI &amp; Fleets</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/StarMade-Guides/pre/ai-and-fleets/ai-systems/"><span class="linkLabel_WmDU">AI Systems</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/StarMade-Guides/pre/ai-and-fleets/fleets/"><span class="linkLabel_WmDU">Fleets</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/StarMade-Guides/pre/ai-and-fleets/cargo-routes/"><span class="linkLabel_WmDU">Cargo Routes</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/StarMade-Guides/pre/ai-and-fleets/shipyard-repairs/"><span class="linkLabel_WmDU">Shipyard Repairs</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/"><span class="linkLabel_WmDU">Fleet Tactics</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/logic/logic-basics/"><span class="categoryLinkLabel_W154">Logic</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/multiplayer/factions/"><span class="categoryLinkLabel_W154">Multiplayer</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/StarMade-Guides/pre/"><span class="linkLabel_WmDU">StarMade Guides</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/StarMade-Guides/pre/starmade-galaxy/"><span class="linkLabel_WmDU">StarMade Galaxy</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/StarMade-Guides/pre/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">AI &amp; Fleets</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Cargo Routes</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Cargo Routes</h1></header>
+<p>A cargo route sends a fleet around your stations on its own: it flies to each stop, docks, waits for cargo to move, and moves on. Ships load and unload through <a class="" href="/StarMade-Guides/pre/building/docking-and-turrets/#cargo-rails">cargo rails</a>, so you decide what moves with ordinary storage pull filters. Routes keep running while nobody is around (see <a href="#unloaded-routes" class="">Unloaded Routes</a>).</p>
+<div class="guide-svg"><svg width="640" height="250" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect x="1" y="1" width="638" height="248" rx="12" fill="#121821" stroke="#2c3b50" stroke-width="2"></rect>
+  <text x="320" y="32" text-anchor="middle" fill="#e8eef7" font-size="20" font-weight="bold">Each Stop of a Route</text>
+  <g font-size="14" font-weight="bold" text-anchor="middle">
+    <rect x="24" y="70" width="120" height="50" rx="10" fill="#1d2b3d" stroke="#4fc3e8" stroke-width="2"></rect>
+    <text x="84" y="100" fill="#7fdcf2">Traveling</text>
+    <rect x="178" y="70" width="120" height="50" rx="10" fill="#1d2b3d" stroke="#4fc3e8" stroke-width="2"></rect>
+    <text x="238" y="100" fill="#7fdcf2">Docking</text>
+    <rect x="332" y="70" width="120" height="50" rx="10" fill="#2b2a1a" stroke="#e0b057" stroke-width="2"></rect>
+    <text x="392" y="100" fill="#f0c873">Waiting</text>
+    <rect x="486" y="70" width="130" height="50" rx="10" fill="#1d2b3d" stroke="#4fc3e8" stroke-width="2"></rect>
+    <text x="551" y="100" fill="#7fdcf2">Undocking</text>
+  </g>
+  <g stroke="#8e9bac" stroke-width="3" fill="#8e9bac">
+    <line x1="144" y1="95" x2="170" y2="95"></line><polygon points="170,89 178,95 170,101"></polygon>
+    <line x1="298" y1="95" x2="324" y2="95"></line><polygon points="324,89 332,95 324,101"></polygon>
+    <line x1="452" y1="95" x2="478" y2="95"></line><polygon points="478,89 486,95 478,101"></polygon>
+    <path d="M551 120 V170 H84 V128" fill="none"></path><polygon points="78,130 84,120 90,130"></polygon>
+  </g>
+  <text x="318" y="164" text-anchor="middle" fill="#aab7c6" font-size="13">next stop (after the last one, back to the first unless &quot;loop: no&quot;)</text>
+  <text x="238" y="140" text-anchor="middle" fill="#8e9bac" font-size="12">beside Rail Load / Unload</text>
+  <text x="392" y="140" text-anchor="middle" fill="#8e9bac" font-size="12">until any condition holds</text>
+  <text x="320" y="210" text-anchor="middle" fill="#8e9bac" font-size="13">Cargo moves while docked: Rail Load fills the ships, Rail Unload empties them.</text>
+  <text x="320" y="230" text-anchor="middle" fill="#8e9bac" font-size="13">A stop without load or unload is passed by without docking.</text>
+</svg></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-you-need">What You Need<a href="#what-you-need" class="hash-link" aria-label="Direct link to What You Need" title="Direct link to What You Need" translate="no">​</a></h2>
+<p><strong>At each station</strong></p>
+<ul>
+<li class="">A <span class="guide-block">Rail Load</span> (ships take cargo) or <span class="guide-block">Rail Unload</span> (ships drop cargo off), linked (<code>C</code>/<code>V</code>) to <span class="guide-block">Storage Unit</span> blocks.</li>
+<li class="">A switched-on <span class="guide-block">Pickup Point</span> next to each of those rails, so the ships know where to dock.</li>
+<li class="">Optional: a <a href="#fleet-station" class="">Fleet Station</a> to give one set of docking spots its own name.</li>
+</ul>
+<p><strong>On each ship of the fleet</strong></p>
+<ul>
+<li class="">A <span class="guide-block">Rail Docker</span> linked to the ship&#x27;s <span class="guide-block">Storage Unit</span> blocks.</li>
+<li class="">A BOBBY AI Module, like any fleet ship.</li>
+</ul>
+<p>The stations must belong to the fleet&#x27;s faction. A fleet without a faction uses the stations of the faction its owner belongs to.</p>
+<div class="guide-scene" data-scene="{ &quot;height&quot;: 340,
+  &quot;blocks&quot;: [ { &quot;from&quot;: [-5,0,-4], &quot;to&quot;: [5,0,3], &quot;block&quot;: &quot;GREY_HULL&quot; } ],
+  &quot;steps&quot;: [
+    { &quot;text&quot;: &quot;Two docking spots on the station: a Rail Load (left) and a Rail Unload (right), each with a Pickup Point beside it.&quot;,
+      &quot;blocks&quot;: [ { &quot;at&quot;: [-3,1,0], &quot;block&quot;: &quot;RAIL_LOAD&quot;, &quot;orient&quot;: 12 },
+                  { &quot;at&quot;: [-3,1,1], &quot;block&quot;: &quot;PICKUP_POINT&quot; },
+                  { &quot;at&quot;: [3,1,0], &quot;block&quot;: &quot;RAIL_UNLOAD&quot;, &quot;orient&quot;: 12 },
+                  { &quot;at&quot;: [3,1,1], &quot;block&quot;: &quot;PICKUP_POINT&quot; } ] },
+    { &quot;text&quot;: &quot;Link each rail to the station&#x27;s storage (C on the rail, V on the storage). Click a rail to see its links.&quot;,
+      &quot;blocks&quot;: [ { &quot;from&quot;: [-4,1,-2], &quot;to&quot;: [-2,1,-2], &quot;block&quot;: &quot;STORAGE&quot;, &quot;controller&quot;: [-3,1,0] },
+                  { &quot;from&quot;: [2,1,-2], &quot;to&quot;: [4,1,-2], &quot;block&quot;: &quot;STORAGE&quot;, &quot;controller&quot;: [3,1,0] } ] },
+    { &quot;text&quot;: &quot;Optional: a Fleet Station linked to both Pickup Points names this bay; a Display Module linked to it shows who is here and who is coming.&quot;,
+      &quot;blocks&quot;: [ { &quot;at&quot;: [0,1,-3], &quot;block&quot;: &quot;FLEET_STATION&quot; },
+                  { &quot;at&quot;: [-3,1,1], &quot;block&quot;: &quot;PICKUP_POINT&quot;, &quot;controller&quot;: [0,1,-3] },
+                  { &quot;at&quot;: [3,1,1], &quot;block&quot;: &quot;PICKUP_POINT&quot;, &quot;controller&quot;: [0,1,-3] },
+                  { &quot;at&quot;: [0,2,-3], &quot;block&quot;: &quot;DISPLAY_MODULE&quot;, &quot;controller&quot;: [0,1,-3] } ] },
+    { &quot;text&quot;: &quot;A hauler docks with its Rail Docker on the Rail Load. Its own storage is linked to the docker, and fills from the station&#x27;s storage.&quot;,
+      &quot;blocks&quot;: [ { &quot;at&quot;: [-3,2,0], &quot;block&quot;: &quot;RAIL_DOCKER&quot;, &quot;orient&quot;: 8 },
+                  { &quot;from&quot;: [-4,3,-1], &quot;to&quot;: [-2,3,1], &quot;block&quot;: &quot;DARK_GREY_HULL&quot; },
+                  { &quot;from&quot;: [-4,4,-1], &quot;to&quot;: [-2,4,1], &quot;block&quot;: &quot;STORAGE&quot;, &quot;controller&quot;: [-3,2,0] } ] } ] }"></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-moves">What Moves<a href="#what-moves" class="hash-link" aria-label="Direct link to What Moves" title="Direct link to What Moves" translate="no">​</a></h3>
+<p>Nothing is set on the route itself: the storage pull filters decide.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Docked at</th><th>Who pulls</th><th>Whose filters count</th></tr></thead><tbody><tr><td><strong>Rail Load</strong></td><td>The ship&#x27;s storage (linked to its docker) pulls from the station&#x27;s storage (linked to the rail)</td><td>The <strong>ship&#x27;s</strong> storage</td></tr><tr><td><strong>Rail Unload</strong></td><td>The station&#x27;s storage pulls from the ship&#x27;s storage</td><td>The <strong>station&#x27;s</strong> storage</td></tr></tbody></table>
+<p>So a hauler that should only carry ore gets an ore filter on its own storage, and a depot that should only take ore gets one on the storage behind its Rail Unload.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="giving-a-fleet-a-route">Giving a Fleet a Route<a href="#giving-a-fleet-a-route" class="hash-link" aria-label="Direct link to Giving a Fleet a Route" title="Direct link to Giving a Fleet a Route" translate="no">​</a></h2>
+<ol>
+<li class="">Open the Fleet Panel (<code>K</code>), select the fleet and click <strong>Order</strong>.</li>
+<li class="">Pick <strong>Cargo Route</strong>. The route editor opens.</li>
+<li class="">Click <strong>ADD STOP</strong>, then <strong>STATION</strong> to pick one of your stations or Fleet Stations (or <strong>Another name...</strong> to type one).</li>
+<li class="">Set the stop&#x27;s <strong>ACTION</strong> and add leave conditions with <strong>+ CONDITION</strong>.</li>
+<li class="">Repeat for each stop, then <strong>SAVE</strong>. The fleet sets off.</li>
+</ol>
+<p><span class="guide-block">Fleet Console</span> blocks open the same editor (see <a href="#fleet-console" class="">Fleet Console</a>).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Editor control</th><th>What it does</th></tr></thead><tbody><tr><td><strong>ADD STOP</strong></td><td>Adds a stop at the end</td></tr><tr><td><strong>STATION</strong></td><td>Where the stop is: a Fleet Station&#x27;s name, or a station&#x27;s name</td></tr><tr><td><strong>ACTION</strong></td><td><strong>Pass by: don&#x27;t dock</strong>, <strong>Load: dock beside Rail Load</strong> or <strong>Unload: dock beside Rail Unload</strong></td></tr><tr><td><strong>+ CONDITION</strong></td><td>Adds a leave condition; the stop ends when <strong>any</strong> of them holds</td></tr><tr><td><strong>MIN WAIT</strong></td><td>The fleet stays at least this long, even once a condition holds</td></tr><tr><td><strong>DOCK</strong></td><td>How long ships try to dock before they give up and wait undocked</td></tr><tr><td><strong>UP</strong> / <strong>DOWN</strong> / <strong>REMOVE</strong></td><td>Reorder or delete the stop</td></tr><tr><td><strong>LOOP: ON</strong> / <strong>LOOP: OFF (STOP AT END)</strong></td><td>Start again from the first stop, or end the route after the last</td></tr><tr><td><strong>EDIT AS TEXT</strong></td><td>Switch to the text form below</td></tr></tbody></table>
+<p>Saving a route with no stops ends it.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="leave-conditions">Leave Conditions<a href="#leave-conditions" class="hash-link" aria-label="Direct link to Leave Conditions" title="Direct link to Leave Conditions" translate="no">​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Condition</th><th>The fleet leaves when...</th></tr></thead><tbody><tr><td><strong>Time passed...</strong></td><td>That many seconds have passed since it arrived</td></tr><tr><td><strong>Cargo full</strong></td><td>Every docked ship&#x27;s cargo is full</td></tr><tr><td><strong>Cargo empty</strong></td><td>The fleet&#x27;s cargo is empty</td></tr><tr><td><strong>Station has at least...</strong></td><td>The station&#x27;s rail storage holds at least that much of an item</td></tr><tr><td><strong>Station has at most...</strong></td><td>The station&#x27;s rail storage holds at most that much of an item</td></tr><tr><td><strong>Fleet Station signal on</strong></td><td>Logic has switched the stop&#x27;s Fleet Station on (see <a href="#fleet-station" class="">Fleet Station</a>)</td></tr></tbody></table>
+<p>A stop with no conditions ends as soon as the fleet gets there. Give load and unload stops a time limit as well, so a station that runs dry doesn&#x27;t hold the fleet forever.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="route-text">Route Text<a href="#route-text" class="hash-link" aria-label="Direct link to Route Text" title="Direct link to Route Text" translate="no">​</a></h3>
+<p><strong>EDIT AS TEXT</strong> shows the route as one stop per line: the station&#x27;s name, a colon, then the action and conditions separated by commas.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain"># Haul ore home, and wait for the refinery to call for more</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">Ore Depot: load, full, 120s</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">Home: unload, empty, 120s, min 30s</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">Home: signal, 600s</span><br></div></code></pre></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>load</code> / <code>unload</code></td><td>Dock beside Rail Load / Rail Unload</td></tr><tr><td><code>60s</code></td><td>Leave after 60 seconds</td></tr><tr><td><code>full</code> / <code>empty</code></td><td>Cargo full / cargo empty</td></tr><tr><td><code>Iron Ore &gt;= 500</code>, <code>Iron Ore &lt;= 0</code></td><td>The station&#x27;s rail storage holds at least / at most that many (an item name or block ID)</td></tr><tr><td><code>signal</code></td><td>The Fleet Station&#x27;s signal is on</td></tr><tr><td><code>min 30s</code></td><td>Stay at least 30 seconds</td></tr><tr><td><code>dock 60s</code></td><td>Give up docking after 60 seconds</td></tr><tr><td><code>loop: no</code></td><td>On its own line: run the route once</td></tr><tr><td><code>#</code></td><td>Starts a comment</td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="watching-a-route">Watching a Route<a href="#watching-a-route" class="hash-link" aria-label="Direct link to Watching a Route" title="Direct link to Watching a Route" translate="no">​</a></h2>
+<p>The route&#x27;s progress shows in the route editor and on linked displays, for example <code>Stop 2/3: Docking at Home</code> or <code>Waiting at Ore Depot (unloaded)</code>. Common problems show there too:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Status</th><th>Fix</th></tr></thead><tbody><tr><td><code>No station of ours is named &quot;...&quot;</code></td><td>Check the stop&#x27;s spelling, and that the station or Fleet Station belongs to the fleet&#x27;s faction</td></tr><tr><td><code>... has no pickup point next to a Rail Load block</code></td><td>Put a switched-on Pickup Point next to the station&#x27;s Rail Load (or Rail Unload)</td></tr><tr><td><code>... has no rail docker</code></td><td>Give that ship a Rail Docker linked to its storage</td></tr><tr><td><code>... failed to dock: ...</code></td><td>The ship couldn&#x27;t reach the Pickup Point; clear the way or move the bay outward</td></tr><tr><td><code>Waiting for shipyard repairs</code></td><td>The fleet is at a shipyard (see <a class="" href="/StarMade-Guides/pre/ai-and-fleets/shipyard-repairs/">Shipyard Repairs</a>); the route picks up again afterwards</td></tr></tbody></table>
+<p>Any other fleet order (Move, Attack, Idle...) pauses the route. Run it again from a Fleet Console, a Command Module or by saving it again.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="unloaded-routes">Unloaded Routes<a href="#unloaded-routes" class="hash-link" aria-label="Direct link to Unloaded Routes" title="Direct link to Unloaded Routes" translate="no">​</a></h2>
+<p>Routes don&#x27;t stop when nobody is near. While the fleet and the station are unloaded, ships don&#x27;t actually dock: the same storage pulls run between the saved ships and station instead, so cargo still moves on time.</p>
+<ul>
+<li class="">The <strong>signal</strong> condition only works while the station is loaded.</li>
+<li class="">Unloaded routes, like <a class="" href="/StarMade-Guides/pre/manufacturing/factories/#unloaded-production">unloaded factories</a>, only run while a member of the faction (or the owner) has been online recently: 48 hours by default.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fleet-station">Fleet Station<a href="#fleet-station" class="hash-link" aria-label="Direct link to Fleet Station" title="Direct link to Fleet Station" translate="no">​</a></h2>
+<p><span class="guide-block">Fleet Station</span> gives a set of docking spots a name, so a route can use one bay of a big station instead of any Pickup Point on it.</p>
+<ol>
+<li class="">Place a Fleet Station and press <code>R</code> on it to name it, for example <code>Ore Bay</code>. Names can&#x27;t contain <code>:</code>, <code>,</code> or <code>#</code>.</li>
+<li class="">Link (<code>C</code>/<code>V</code>) it to the Pickup Points of that bay.</li>
+<li class="">Use the name as a route stop. A load stop docks at the linked Pickup Points beside a Rail Load, an unload stop at those beside a Rail Unload.</li>
+</ol>
+<p><code>R</code> also shows how many docking points it has: <code>Docking points: 2 next to a Rail Load, 1 next to a Rail Unload</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Link</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Logic into it</strong> (<code>C</code> on a logic block, <code>V</code> on the station)</td><td>On: ends the <strong>signal</strong> condition of fleets waiting here</td></tr><tr><td><strong>Activation Module next to it</strong></td><td>On while a route fleet is in the bay</td></tr><tr><td><strong>Display Module</strong> linked from it</td><td>Shows its name, docking points, the fleets here and the fleets inbound</td></tr></tbody></table>
+<p>Two Fleet Stations with the same name are both valid: each fleet goes to the nearest one.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fleet-console">Fleet Console<a href="#fleet-console" class="hash-link" aria-label="Direct link to Fleet Console" title="Direct link to Fleet Console" translate="no">​</a></h2>
+<p><span class="guide-block">Fleet Console</span> is a dashboard for one fleet, placed anywhere on a ship or station.</p>
+<ul>
+<li class=""><code>R</code> on it picks its fleet the first time, then opens that fleet&#x27;s route editor. The editor gets a <strong>CONSOLE FLEET</strong> button to switch the console to another fleet.</li>
+<li class="">Link a <span class="guide-block">Display Module</span> from it to show the fleet&#x27;s name, ship count (nearby and docked) and route status.</li>
+</ul>
+<div class="guide-scene" data-scene="{ &quot;height&quot;: 280,
+  &quot;blocks&quot;: [ { &quot;from&quot;: [-3,0,-2], &quot;to&quot;: [3,0,2], &quot;block&quot;: &quot;GREY_HULL&quot; } ],
+  &quot;steps&quot;: [
+    { &quot;text&quot;: &quot;A Fleet Console with a Display Module linked to it shows the fleet and its route.&quot;,
+      &quot;blocks&quot;: [ { &quot;at&quot;: [0,1,0], &quot;block&quot;: &quot;FLEET_CONSOLE&quot; },
+                  { &quot;at&quot;: [0,2,0], &quot;block&quot;: &quot;DISPLAY_MODULE&quot;, &quot;controller&quot;: [0,1,0] } ] },
+    { &quot;text&quot;: &quot;A Button linked into the console runs the route while on and pauses it while off.&quot;,
+      &quot;blocks&quot;: [ { &quot;at&quot;: [-2,1,0], &quot;block&quot;: &quot;BUTTON&quot;, &quot;controller&quot;: [0,1,0] } ] },
+    { &quot;text&quot;: &quot;An Activation Module next to the console pulses when the fleet arrives here, and when a route that doesn&#x27;t loop finishes.&quot;,
+      &quot;blocks&quot;: [ { &quot;at&quot;: [1,1,0], &quot;block&quot;: &quot;ACTIVATION_MODULE&quot; } ] },
+    { &quot;text&quot;: &quot;A Command Module linked to the console gives the fleet orders (below).&quot;,
+      &quot;blocks&quot;: [ { &quot;at&quot;: [2,1,1], &quot;block&quot;: &quot;COMMAND_MODULE&quot; },
+                  { &quot;at&quot;: [0,1,0], &quot;block&quot;: &quot;FLEET_CONSOLE&quot;, &quot;controller&quot;: [2,1,1] } ] } ] }"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Link</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Logic into it</strong></td><td>On: runs the fleet&#x27;s route. Off: pauses it</td></tr><tr><td><strong>Activation Module next to it</strong></td><td>A pulse when the fleet arrives at the console&#x27;s station or ship, and when a non-looping route finishes</td></tr><tr><td><strong>Display Module</strong> linked from it</td><td>Shows the fleet, its ships and its route status</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="command-module-orders">Command Module Orders<a href="#command-module-orders" class="hash-link" aria-label="Direct link to Command Module Orders" title="Direct link to Command Module Orders" translate="no">​</a></h3>
+<p>Link a <a class="" href="/StarMade-Guides/pre/logic/logic-basics/#command-modules">Command Module</a> to a Fleet Console to give its fleet orders from logic:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Run / Pause Route</strong></td><td>Runs or pauses the route</td></tr><tr><td><strong>Toggle Route</strong></td><td>Pauses a running route, runs a paused one</td></tr><tr><td><strong>Recall Fleet</strong></td><td>Sends the fleet to the console&#x27;s sector</td></tr><tr><td><strong>Move Fleet To Sector</strong></td><td>Sends the fleet to a sector</td></tr><tr><td><strong>Attack Sector</strong></td><td>Sends the fleet to attack a sector</td></tr><tr><td><strong>Defend This Sector</strong></td><td>Sends the fleet to defend the console&#x27;s sector</td></tr><tr><td><strong>Idle Fleet</strong></td><td>Stops the fleet where it is</td></tr></tbody></table>
+<p>Every order that sends the fleet somewhere pauses its route, so the route doesn&#x27;t pull it straight back. <strong>Run / Pause Route</strong> resumes it.</p>
+<p class="guide-caption">Example: a Button on the bridge linked to a Command Module set to <strong>Recall Fleet</strong> calls your haulers home; a second one set to <strong>Run / Pause Route: RUN</strong> sends them back to work.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/StarMade-Community/StarMade-Guides/edit/pre/docs/05-ai-and-fleets/02-cargo-routes.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/StarMade-Guides/pre/ai-and-fleets/fleets/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Fleets</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/StarMade-Guides/pre/ai-and-fleets/shipyard-repairs/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Shipyard Repairs</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#what-you-need" class="table-of-contents__link toc-highlight">What You Need</a><ul><li><a href="#what-moves" class="table-of-contents__link toc-highlight">What Moves</a></li></ul></li><li><a href="#giving-a-fleet-a-route" class="table-of-contents__link toc-highlight">Giving a Fleet a Route</a><ul><li><a href="#leave-conditions" class="table-of-contents__link toc-highlight">Leave Conditions</a></li><li><a href="#route-text" class="table-of-contents__link toc-highlight">Route Text</a></li></ul></li><li><a href="#watching-a-route" class="table-of-contents__link toc-highlight">Watching a Route</a></li><li><a href="#unloaded-routes" class="table-of-contents__link toc-highlight">Unloaded Routes</a></li><li><a href="#fleet-station" class="table-of-contents__link toc-highlight">Fleet Station</a></li><li><a href="#fleet-console" class="table-of-contents__link toc-highlight">Fleet Console</a><ul><li><a href="#command-module-orders" class="table-of-contents__link toc-highlight">Command Module Orders</a></li></ul></li></ul></div></div></div></div></main></div></div></div></div>
+</body>
+</html>

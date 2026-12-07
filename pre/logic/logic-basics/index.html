@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Logic: Basics | StarMade Guides</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Logic: Basics | StarMade Guides"><meta data-rh="true" name="description" content="StarMade has a fully integrated, Turing-complete logic system. You can build anything from a simple light switch to a fully functional CPU using logic blocks connected to each other."><meta data-rh="true" property="og:description" content="StarMade has a fully integrated, Turing-complete logic system. You can build anything from a simple light switch to a fully functional CPU using logic blocks connected to each other."><link data-rh="true" rel="canonical" href="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/" hreflang="en"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Logic: Basics","item":"https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics"}]}</script><link rel="stylesheet" href="/StarMade-Guides/pre/assets/css/styles.1828d92d.css">
-<script src="/StarMade-Guides/pre/assets/js/runtime~main.0d5488ef.js" defer="defer"></script>
-<script src="/StarMade-Guides/pre/assets/js/main.1ad1af56.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/runtime~main.6dcd2f0a.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/main.abc4d9dd.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -107,7 +107,48 @@
 
 
 
-<table><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody><tr><td>Toggle AI</td><td>Flip AI on/off</td></tr><tr><td>Activate AI</td><td>Explicitly set AI on or off</td></tr><tr><td>Target Type</td><td>Set what the AI targets: Any, Selected Target, Stations, Ships, Missiles, Astronauts, Asteroids</td></tr><tr><td>Type</td><td>Set AI behavior: Ship, Fleet, Turret</td></tr></tbody></table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody><tr><td>Toggle AI</td><td>Flip AI on/off</td></tr><tr><td>Activate AI</td><td>Explicitly set AI on or off</td></tr><tr><td>Target Type</td><td>Set what the AI targets: Any, Selected Target, Stations, Ships, Missiles, Astronauts, Asteroids</td></tr><tr><td>Type</td><td>Set AI behavior: Ship, Fleet, Turret</td></tr><tr><td>Target Priority</td><td>How the AI picks among valid targets</td></tr><tr><td>Keep Target</td><td>Whether it keeps its target until it is lost</td></tr><tr><td>Minimum Range / Maximum Range</td><td>Its engagement range (Auto = weapon range)</td></tr><tr><td>Toggle Focus Group</td><td>Turn a focus-fire block group on or off</td></tr><tr><td>Combat Movement</td><td>Auto, Orbit, Hold, Line or Broadside</td></tr><tr><td>Stance</td><td>Balanced, Defensive or Aggressive: when it retreats</td></tr><tr><td>Engagement Range</td><td>Auto, Kite or Brawl</td></tr><tr><td>Evasion</td><td>Auto or Off</td></tr><tr><td>Support Allies</td><td>Whether it helps struggling allies and retreats to repair ships</td></tr><tr><td>Support Role</td><td>Auto, Repair or Combat</td></tr></tbody></table>
+<p>See <a class="" href="/StarMade-Guides/pre/ships/ship-ai/#the-ai-panel">Ship &amp; Turret AI</a> for what each setting does.</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="reactor">Reactor<a href="#reactor" class="hash-link" aria-label="Direct link to Reactor" title="Direct link to Reactor" translate="no">​</a></h4>
 
 
@@ -241,6 +282,84 @@
 
 
 <table><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody><tr><td>Activate AI</td><td>Set docked entity AI on or off</td></tr><tr><td>Toggle AI</td><td>Flip docked entity AI state</td></tr><tr><td>Set Powered</td><td>Control power transfer to the docked entity</td></tr><tr><td>Toggle Powered</td><td>Flip power transfer state</td></tr><tr><td>Reset Rail</td><td>Reset turret to its default position and rotation</td></tr></tbody></table>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="jump-drive-computer">Jump Drive Computer<a href="#jump-drive-computer" class="hash-link" aria-label="Direct link to Jump Drive Computer" title="Direct link to Jump Drive Computer" translate="no">​</a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody><tr><td>Jump</td><td>Jump (to the coordinates on a linked display, the waypoint, or straight ahead)</td></tr><tr><td>Jump To Sector</td><td>Jump toward a sector, as far as the drive reaches</td></tr><tr><td>Set Auto-Charge</td><td>Turn automatic charging on or off</td></tr></tbody></table>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="jump-inhibitor-computer--stealth-computer">Jump Inhibitor Computer / Stealth Computer<a href="#jump-inhibitor-computer--stealth-computer" class="hash-link" aria-label="Direct link to Jump Inhibitor Computer / Stealth Computer" title="Direct link to Jump Inhibitor Computer / Stealth Computer" translate="no">​</a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody><tr><td>Set Inhibitor / Set Stealth</td><td>Turn it on or off</td></tr><tr><td>Toggle Inhibitor / Toggle Stealth</td><td>Flip it</td></tr></tbody></table>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="thrusters-and-repulsors">Thrusters and Repulsors<a href="#thrusters-and-repulsors" class="hash-link" aria-label="Direct link to Thrusters and Repulsors" title="Direct link to Thrusters and Repulsors" translate="no">​</a></h4>
+<p>Link to a Thruster Module or Repulsor:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody><tr><td>Set Thrust Balance</td><td>Bias thrust toward one axis, or spread it evenly</td></tr><tr><td>Set Rotation Balance</td><td>Trade linear thrust against turning power</td></tr><tr><td>Set Hover Ride Height</td><td>How high repulsors hold the craft above the surface</td></tr><tr><td>Set Hover Drag</td><td>How hard repulsors slow the craft as it speeds up over a surface</td></tr><tr><td>Set Hover Slope Follow</td><td>Bank with the ground, or stay level</td></tr></tbody></table>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="fleet-console">Fleet Console<a href="#fleet-console" class="hash-link" aria-label="Direct link to Fleet Console" title="Direct link to Fleet Console" translate="no">​</a></h4>
+<p>Orders for the console&#x27;s fleet: Run / Pause Route, Toggle Route, Recall Fleet, Move Fleet To Sector, Attack Sector, Defend This Sector and Idle Fleet. See <a class="" href="/StarMade-Guides/pre/ai-and-fleets/cargo-routes/#command-module-orders">Cargo Routes</a>.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="anything-else-that-switches-on-and-off">Anything Else That Switches On and Off<a href="#anything-else-that-switches-on-and-off" class="hash-link" aria-label="Direct link to Anything Else That Switches On and Off" title="Direct link to Anything Else That Switches On and Off" translate="no">​</a></h4>
+<p>Doors, lights, logic blocks, Fleet Stations and other blocks that can be switched on and off take <strong>Set Active</strong> and <strong>Toggle Active</strong>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="use-cases">Use Cases<a href="#use-cases" class="hash-link" aria-label="Direct link to Use Cases" title="Direct link to Use Cases" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>Automated turret control</strong> — logic circuit detects an enemy, command module activates turret AI and sets targeting mode.</li>
@@ -255,6 +374,6 @@
 <li class="">Multiple sources can connect to the same target block.</li>
 <li class="">Connections survive reloads and blueprint saves (if both blocks are included in the blueprint).</li>
 </ul>
-<p>For more complex logic (NOT, AND, OR, DELAY gates), see <a class="" href="/StarMade-Guides/pre/logic/logic-gates/">Logic: Gates</a>.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/StarMade-Community/StarMade-Guides/edit/pre/docs/06-logic/00-logic-basics.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/StarMade-Guides/pre/ai-and-fleets/fleets/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Fleets</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/StarMade-Guides/pre/logic/logic-gates/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Logic: Gates</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#core-concept-signals" class="table-of-contents__link toc-highlight">Core Concept: Signals</a></li><li><a href="#the-activation-block" class="table-of-contents__link toc-highlight">The Activation Block</a></li><li><a href="#connecting-blocks" class="table-of-contents__link toc-highlight">Connecting Blocks</a></li><li><a href="#example-remote-light-switch" class="table-of-contents__link toc-highlight">Example: Remote Light Switch</a></li><li><a href="#chain-connections" class="table-of-contents__link toc-highlight">Chain Connections</a></li><li><a href="#connecting-to-weapon-computers" class="table-of-contents__link toc-highlight">Connecting to Weapon Computers</a></li><li><a href="#gravity-modules" class="table-of-contents__link toc-highlight">Gravity Modules</a></li><li><a href="#command-modules" class="table-of-contents__link toc-highlight">Command Modules</a><ul><li><a href="#setup" class="table-of-contents__link toc-highlight">Setup</a></li><li><a href="#supported-targets" class="table-of-contents__link toc-highlight">Supported Targets</a></li><li><a href="#use-cases" class="table-of-contents__link toc-highlight">Use Cases</a></li></ul></li><li><a href="#tips" class="table-of-contents__link toc-highlight">Tips</a></li></ul></div></div></div></div></main></div></div></div></div>
+<p>For more complex logic (NOT, AND, OR, DELAY gates), see <a class="" href="/StarMade-Guides/pre/logic/logic-gates/">Logic: Gates</a>.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/StarMade-Community/StarMade-Guides/edit/pre/docs/06-logic/00-logic-basics.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Fleet Tactics</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/StarMade-Guides/pre/logic/logic-gates/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Logic: Gates</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#core-concept-signals" class="table-of-contents__link toc-highlight">Core Concept: Signals</a></li><li><a href="#the-activation-block" class="table-of-contents__link toc-highlight">The Activation Block</a></li><li><a href="#connecting-blocks" class="table-of-contents__link toc-highlight">Connecting Blocks</a></li><li><a href="#example-remote-light-switch" class="table-of-contents__link toc-highlight">Example: Remote Light Switch</a></li><li><a href="#chain-connections" class="table-of-contents__link toc-highlight">Chain Connections</a></li><li><a href="#connecting-to-weapon-computers" class="table-of-contents__link toc-highlight">Connecting to Weapon Computers</a></li><li><a href="#gravity-modules" class="table-of-contents__link toc-highlight">Gravity Modules</a></li><li><a href="#command-modules" class="table-of-contents__link toc-highlight">Command Modules</a><ul><li><a href="#setup" class="table-of-contents__link toc-highlight">Setup</a></li><li><a href="#supported-targets" class="table-of-contents__link toc-highlight">Supported Targets</a></li><li><a href="#use-cases" class="table-of-contents__link toc-highlight">Use Cases</a></li></ul></li><li><a href="#tips" class="table-of-contents__link toc-highlight">Tips</a></li></ul></div></div></div></div></main></div></div></div></div>
 </body>
 </html>

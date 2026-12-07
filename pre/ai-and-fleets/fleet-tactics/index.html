@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ai-and-fleets/fleet-tactics" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Fleet Tactics | StarMade Guides</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://starmade-community.github.io/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Fleet Tactics | StarMade Guides"><meta data-rh="true" name="description" content="Fleet orders (Move, Attack, Defend...) work sector by sector. Tactics are for the fight itself: from the map you can tell individual ships where to be, whom to hit, and when to run."><meta data-rh="true" property="og:description" content="Fleet orders (Move, Attack, Defend...) work sector by sector. Tactics are for the fight itself: from the map you can tell individual ships where to be, whom to hit, and when to run."><link data-rh="true" rel="canonical" href="https://starmade-community.github.io/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/" hreflang="en"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fleet Tactics","item":"https://starmade-community.github.io/StarMade-Guides/pre/ai-and-fleets/fleet-tactics"}]}</script><link rel="stylesheet" href="/StarMade-Guides/pre/assets/css/styles.1828d92d.css">
+<script src="/StarMade-Guides/pre/assets/js/runtime~main.6dcd2f0a.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/main.abc4d9dd.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/StarMade-Guides/pre/"><b class="navbar__title text--truncate">StarMade Guides</b></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Pre-release</a><ul class="dropdown__menu"><li><a href="https://starmade-community.github.io/StarMade-Guides/release/" target="_self" rel="noopener noreferrer" class="dropdown__link">Release<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li><a href="https://starmade-community.github.io/StarMade-Guides/pre/" target="_self" rel="noopener noreferrer" class="dropdown__link">Pre-release<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><a href="https://github.com/StarMade-Community/StarMade-Guides" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/getting-started/introduction/"><span class="categoryLinkLabel_W154">Getting Started</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/building/advanced-building/"><span class="categoryLinkLabel_W154">Building</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/ships/ship-basics/"><span class="categoryLinkLabel_W154">Ships</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/world/navigation/"><span class="categoryLinkLabel_W154">World</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/manufacturing/crafting-basics/"><span class="categoryLinkLabel_W154">Manufacturing</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/StarMade-Guides/pre/ai-and-fleets/ai-systems/"><span class="categoryLinkLabel_W154">AI &amp; Fleets</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/StarMade-Guides/pre/ai-and-fleets/ai-systems/"><span class="linkLabel_WmDU">AI Systems</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/StarMade-Guides/pre/ai-and-fleets/fleets/"><span class="linkLabel_WmDU">Fleets</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/StarMade-Guides/pre/ai-and-fleets/cargo-routes/"><span class="linkLabel_WmDU">Cargo Routes</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/StarMade-Guides/pre/ai-and-fleets/shipyard-repairs/"><span class="linkLabel_WmDU">Shipyard Repairs</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/"><span class="linkLabel_WmDU">Fleet Tactics</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/logic/logic-basics/"><span class="categoryLinkLabel_W154">Logic</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/StarMade-Guides/pre/multiplayer/factions/"><span class="categoryLinkLabel_W154">Multiplayer</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/StarMade-Guides/pre/"><span class="linkLabel_WmDU">StarMade Guides</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/StarMade-Guides/pre/starmade-galaxy/"><span class="linkLabel_WmDU">StarMade Galaxy</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/StarMade-Guides/pre/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">AI &amp; Fleets</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Fleet Tactics</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Fleet Tactics</h1></header>
+<p>Fleet orders (Move, Attack, Defend...) work sector by sector. Tactics are for the fight itself: from the map you can tell individual ships where to be, whom to hit, and when to run.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-fleet-wheel">The Fleet Wheel<a href="#the-fleet-wheel" class="hash-link" aria-label="Direct link to The Fleet Wheel" title="Direct link to The Fleet Wheel" translate="no">​</a></h2>
+<ol>
+<li class="">Open the map and zoom into the sector.</li>
+<li class="">Select your ships: click one, <code>Shift</code>+click to add more.</li>
+<li class="">Point at a target if the tactic needs one, then <strong>hold <code>Tab</code></strong> (Radial Menu). Releasing the key gives the order under the cursor.</li>
+</ol>
+<div class="guide-svg"><svg width="640" height="390" viewBox="0 0 640 390" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect x="1" y="1" width="638" height="388" rx="12" fill="#121821" stroke="#2c3b50" stroke-width="2"></rect>
+  <path d="M273.6 47.3 A150 150 0 0 1 366.4 47.3 L334.2 146.3 A46 46 0 0 0 305.8 146.3 Z" fill="#1d2b3d" stroke="#4fc3e8" stroke-width="1.5"></path>
+  <text x="320.0" y="85.0" text-anchor="middle" fill="#7fdcf2" font-size="11" font-weight="bold">Hold Position</text>
+  <text x="320.0" y="99.0" text-anchor="middle" fill="#7fdcf2" font-size="11" font-weight="bold">&amp; Fire</text>
+  <path d="M366.4 47.3 A150 150 0 0 1 441.4 101.8 L357.2 163.0 A46 46 0 0 0 334.2 146.3 Z" fill="#1d2b3d" stroke="#4fc3e8" stroke-width="1.5"></path>
+  <text x="380.0" y="111.5" text-anchor="middle" fill="#7fdcf2" font-size="11" font-weight="bold">Starburst</text>
+  <path d="M441.4 101.8 A150 150 0 0 1 470.0 190.0 L366.0 190.0 A46 46 0 0 0 357.2 163.0 Z" fill="#2b2a1a" stroke="#e0b057" stroke-width="1.5"></path>
+  <text x="417.0" y="155.5" text-anchor="middle" fill="#f0c873" font-size="11" font-weight="bold">Encircle</text>
+  <text x="417.0" y="169.5" text-anchor="middle" fill="#f0c873" font-size="11" font-weight="bold">Target</text>
+  <path d="M470.0 190.0 A150 150 0 0 1 441.4 278.2 L357.2 217.0 A46 46 0 0 0 366.0 190.0 Z" fill="#2b2a1a" stroke="#e0b057" stroke-width="1.5"></path>
+  <text x="417.0" y="218.5" text-anchor="middle" fill="#f0c873" font-size="11" font-weight="bold">Regroup</text>
+  <text x="417.0" y="232.5" text-anchor="middle" fill="#f0c873" font-size="11" font-weight="bold">on Me</text>
+  <path d="M441.4 278.2 A150 150 0 0 1 366.4 332.7 L334.2 233.7 A46 46 0 0 0 357.2 217.0 Z" fill="#1d2b3d" stroke="#4fc3e8" stroke-width="1.5"></path>
+  <text x="380.0" y="276.5" text-anchor="middle" fill="#7fdcf2" font-size="11" font-weight="bold">Stealth</text>
+  <path d="M366.4 332.7 A150 150 0 0 1 273.6 332.7 L305.8 233.7 A46 46 0 0 0 334.2 233.7 Z" fill="#1d2b3d" stroke="#4fc3e8" stroke-width="1.5"></path>
+  <text x="320.0" y="282.0" text-anchor="middle" fill="#7fdcf2" font-size="11" font-weight="bold">Break</text>
+  <text x="320.0" y="296.0" text-anchor="middle" fill="#7fdcf2" font-size="11" font-weight="bold">Stealth &amp;</text>
+  <text x="320.0" y="310.0" text-anchor="middle" fill="#7fdcf2" font-size="11" font-weight="bold">Engage</text>
+  <path d="M273.6 332.7 A150 150 0 0 1 198.6 278.2 L282.8 217.0 A46 46 0 0 0 305.8 233.7 Z" fill="#2b2a1a" stroke="#e0b057" stroke-width="1.5"></path>
+  <text x="260.0" y="269.5" text-anchor="middle" fill="#f0c873" font-size="11" font-weight="bold">Escort &amp;</text>
+  <text x="260.0" y="283.5" text-anchor="middle" fill="#f0c873" font-size="11" font-weight="bold">Defend</text>
+  <path d="M198.6 278.2 A150 150 0 0 1 170.0 190.0 L274.0 190.0 A46 46 0 0 0 282.8 217.0 Z" fill="#2b2a1a" stroke="#e0b057" stroke-width="1.5"></path>
+  <text x="223.0" y="218.5" text-anchor="middle" fill="#f0c873" font-size="11" font-weight="bold">Attack</text>
+  <text x="223.0" y="232.5" text-anchor="middle" fill="#f0c873" font-size="11" font-weight="bold">Target</text>
+  <path d="M170.0 190.0 A150 150 0 0 1 198.6 101.8 L282.8 163.0 A46 46 0 0 0 274.0 190.0 Z" fill="#1d2b3d" stroke="#4fc3e8" stroke-width="1.5"></path>
+  <text x="223.0" y="162.5" text-anchor="middle" fill="#7fdcf2" font-size="11" font-weight="bold">Escape</text>
+  <path d="M198.6 101.8 A150 150 0 0 1 273.6 47.3 L305.8 146.3 A46 46 0 0 0 282.8 163.0 Z" fill="#1d2b3d" stroke="#4fc3e8" stroke-width="1.5"></path>
+  <text x="260.0" y="104.5" text-anchor="middle" fill="#7fdcf2" font-size="11" font-weight="bold">Clear</text>
+  <text x="260.0" y="118.5" text-anchor="middle" fill="#7fdcf2" font-size="11" font-weight="bold">Orders</text>
+  <circle cx="320" cy="190" r="42" fill="#121821" stroke="#8e9bac"></circle>
+  <text x="320" y="188" text-anchor="middle" fill="#e8eef7" font-size="12" font-weight="bold">target</text><text x="320" y="202" text-anchor="middle" fill="#e8eef7" font-size="12" font-weight="bold">or &quot;Fleet&quot;</text>
+  <text x="22" y="30" fill="#e8eef7" font-size="18" font-weight="bold">Fleet Wheel</text>
+  <rect x="22" y="352" width="14" height="14" fill="#2b2a1a" stroke="#e0b057"></rect><text x="42" y="364" fill="#aab7c6" font-size="12">needs a target under the cursor (Regroup: you)</text>
+  <rect x="400" y="352" width="14" height="14" fill="#1d2b3d" stroke="#4fc3e8"></rect><text x="420" y="364" fill="#aab7c6" font-size="12">works on any selection</text>
+</svg></div>
+<p>The wheel&#x27;s title is the target&#x27;s name, or &quot;Fleet&quot; with no target. Tactics that need a target are grayed out without one.</p>
+<p>You can order ships of your own fleets or of your faction that are undocked and that nobody is flying. Pilots of other ships in that fleet get a message: <code>Fleet order from &lt;you&gt; to &lt;fleet&gt;: &lt;tactic&gt;</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tactic</th><th>What the ships do</th></tr></thead><tbody><tr><td><strong>Hold Position &amp; Fire</strong></td><td>Stop where they are and keep firing at anything in reach. This is not a cease-fire</td></tr><tr><td><strong>Starburst</strong></td><td>Scatter: each ship breaks straight out from the group&#x27;s center, about 1000 m</td></tr><tr><td><strong>Encircle Target</strong></td><td>Surround the target on all sides at their weapon range (at least 300 m), and attack it</td></tr><tr><td><strong>Regroup on Me</strong></td><td>Gather around you and stay with you</td></tr><tr><td><strong>Stealth</strong></td><td>Cloak (ships that can) and hold position. Firing drops stealth</td></tr><tr><td><strong>Break Stealth &amp; Engage</strong></td><td>Drop stealth and movement orders and fight; attack the target if one is picked</td></tr><tr><td><strong>Escort &amp; Defend</strong></td><td>Stay with the target, 100–600 m from it, and fight anything that comes near</td></tr><tr><td><strong>Attack Target</strong></td><td>Attack the target until it is destroyed, whatever else is around</td></tr><tr><td><strong>Escape</strong></td><td>Run from the sector and jump out as soon as the jump drive is charged</td></tr><tr><td><strong>Clear Orders</strong></td><td>Drop these orders and go back to the fleet&#x27;s order</td></tr></tbody></table>
+<div class="guide-svg"><svg width="640" height="230" viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect x="1" y="1" width="638" height="228" rx="12" fill="#121821" stroke="#2c3b50" stroke-width="2"></rect>
+  <circle cx="100.0" cy="114.0" r="4" fill="#3a4a5e"></circle>
+  <line x1="100.0" y1="114.0" x2="50.0" y2="84.0" stroke="#8e9bac" stroke-width="1.5" stroke-dasharray="4 3"></line>
+  <circle cx="50.0" cy="84.0" r="6" fill="#7fdcf2"></circle>
+  <circle cx="118.0" cy="110.0" r="4" fill="#3a4a5e"></circle>
+  <line x1="118.0" y1="110.0" x2="153.7" y2="65.3" stroke="#8e9bac" stroke-width="1.5" stroke-dasharray="4 3"></line>
+  <circle cx="153.7" cy="65.3" r="6" fill="#7fdcf2"></circle>
+  <circle cx="122.0" cy="126.0" r="4" fill="#3a4a5e"></circle>
+  <line x1="122.0" y1="126.0" x2="172.6" y2="151.3" stroke="#8e9bac" stroke-width="1.5" stroke-dasharray="4 3"></line>
+  <circle cx="172.6" cy="151.3" r="6" fill="#7fdcf2"></circle>
+  <circle cx="104.0" cy="132.0" r="4" fill="#3a4a5e"></circle>
+  <line x1="104.0" y1="132.0" x2="78.7" y2="182.6" stroke="#8e9bac" stroke-width="1.5" stroke-dasharray="4 3"></line>
+  <circle cx="78.7" cy="182.6" r="6" fill="#7fdcf2"></circle>
+  <circle cx="96.0" cy="124.0" r="4" fill="#3a4a5e"></circle>
+  <line x1="96.0" y1="124.0" x2="42.7" y2="139.2" stroke="#8e9bac" stroke-width="1.5" stroke-dasharray="4 3"></line>
+  <circle cx="42.7" cy="139.2" r="6" fill="#7fdcf2"></circle>
+  <text x="110" y="212" text-anchor="middle" fill="#e8eef7" font-size="14" font-weight="bold">Starburst</text>
+  <circle cx="320" cy="120" r="68" fill="none" stroke="#e0b057" stroke-dasharray="5 4"></circle>
+  <rect x="309" y="109" width="22" height="22" fill="#a33" rx="3"></rect>
+  <circle cx="385.7" cy="137.6" r="6" fill="#7fdcf2"></circle>
+  <circle cx="337.6" cy="185.7" r="6" fill="#7fdcf2"></circle>
+  <circle cx="271.9" cy="168.1" r="6" fill="#7fdcf2"></circle>
+  <circle cx="254.3" cy="102.4" r="6" fill="#7fdcf2"></circle>
+  <circle cx="302.4" cy="54.3" r="6" fill="#7fdcf2"></circle>
+  <circle cx="368.1" cy="71.9" r="6" fill="#7fdcf2"></circle>
+  <text x="400" y="50" fill="#f0c873" font-size="11">weapon range</text>
+  <text x="320" y="212" text-anchor="middle" fill="#e8eef7" font-size="14" font-weight="bold">Encircle Target</text>
+  <circle cx="530" cy="120" r="44" fill="none" stroke="#5fd08a" stroke-dasharray="5 4"></circle>
+  <polygon points="530,106 541,130 519,130" fill="#5fd08a"></polygon>
+  <circle cx="530.0" cy="76.0" r="6" fill="#7fdcf2"></circle>
+  <circle cx="571.8" cy="106.4" r="6" fill="#7fdcf2"></circle>
+  <circle cx="555.9" cy="155.6" r="6" fill="#7fdcf2"></circle>
+  <circle cx="504.1" cy="155.6" r="6" fill="#7fdcf2"></circle>
+  <circle cx="488.2" cy="106.4" r="6" fill="#7fdcf2"></circle>
+  <text x="530" y="150" text-anchor="middle" fill="#86e6a8" font-size="11">you</text>
+  <text x="530" y="212" text-anchor="middle" fill="#e8eef7" font-size="14" font-weight="bold">Regroup on Me</text>
+  <text x="320" y="28" text-anchor="middle" fill="#aab7c6" font-size="13">Seen from above. Ships spread over a sphere, each taking the free spot nearest it.</text>
+</svg></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="holding-a-point">Holding a Point<a href="#holding-a-point" class="hash-link" aria-label="Direct link to Holding a Point" title="Direct link to Holding a Point" translate="no">​</a></h2>
+<p><strong>Move...</strong> in the map&#x27;s ship options places a hold point by hand:</p>
+<ul>
+<li class="">Click to place it (it snaps to entities), hold <code>Shift</code> to raise or lower it, hold <code>Ctrl</code> to queue more points (up to 16), <code>Esc</code> to cancel.</li>
+<li class="">Points must be in the ship&#x27;s own sector or the one next to it.</li>
+</ul>
+<p>A held ship stops within 10 m of its point. While it has a target it still fights, moving freely within about 150 m of the point (more for big ships) before it is pulled back. A ship that has to retreat (see <a class="" href="/StarMade-Guides/pre/ships/ship-ai/#the-ai-panel">Stance</a>) leaves its point.</p>
+<p>The hold stays until you <strong>Release Hold</strong> (which keeps any Attack order), <strong>Clear Orders</strong>, give a new hold or follow order, or the ship it follows is gone.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="escape">Escape<a href="#escape" class="hash-link" aria-label="Direct link to Escape" title="Direct link to Escape" translate="no">​</a></h2>
+<p>Escape sends the ship away from known threats (a random direction if there are none). It flies toward the next sector that way, charges its jump drive, and jumps its full range in that direction, never into a star. It&#x27;s done once the ship is 2 sectors away; a ship without a jump drive is done on reaching the next sector.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tactics-from-the-fleet-panel">Tactics from the Fleet Panel<a href="#tactics-from-the-fleet-panel" class="hash-link" aria-label="Direct link to Tactics from the Fleet Panel" title="Direct link to Tactics from the Fleet Panel" translate="no">​</a></h2>
+<p>The fleet&#x27;s <strong>Order</strong> dialog in the Fleet Panel (<code>K</code>) has a <strong>Tactic: ...</strong> tile for each tactic that needs no target. It applies to fleet ships loaded near you.</p>
+<p>The Fleet Panel also has switches for what the ships may do on their own. Your own orders always apply.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Button</th><th>When on</th></tr></thead><tbody><tr><td><strong>Auto Stealth: on/off</strong></td><td>Ships may cloak and jam on their own</td></tr><tr><td><strong>Auto Escape: on/off</strong></td><td>Ships may jump away on their own when retreating</td></tr><tr><td><strong>Auto Encircle: on/off</strong></td><td>Three or more ships on one target spread out around it</td></tr><tr><td><strong>Auto Regroup: on/off</strong></td><td>Scattered ships (1500 m or more away) form up on the flagship when no enemy is near</td></tr><tr><td><strong>Targeting: combined / separate</strong></td><td>Combined: the whole fleet attacks the flagship&#x27;s target. Separate: each ship picks its own</td></tr></tbody></table>
+<p>How well ships use stealth, escape and the rest on their own depends on the <a class="" href="/StarMade-Guides/pre/ships/ship-ai/#ai-difficulty">AI&#x27;s skill</a>.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/StarMade-Community/StarMade-Guides/edit/pre/docs/05-ai-and-fleets/04-fleet-tactics.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/StarMade-Guides/pre/ai-and-fleets/shipyard-repairs/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Shipyard Repairs</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/StarMade-Guides/pre/logic/logic-basics/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Logic: Basics</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-fleet-wheel" class="table-of-contents__link toc-highlight">The Fleet Wheel</a></li><li><a href="#holding-a-point" class="table-of-contents__link toc-highlight">Holding a Point</a></li><li><a href="#escape" class="table-of-contents__link toc-highlight">Escape</a></li><li><a href="#tactics-from-the-fleet-panel" class="table-of-contents__link toc-highlight">Tactics from the Fleet Panel</a></li></ul></div></div></div></div></main></div></div></div></div>
+</body>
+</html>

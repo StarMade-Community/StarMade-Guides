@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Ship &amp; Turret AI | StarMade Guides</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://starmade-community.github.io/StarMade-Guides/pre/ships/ship-ai/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Ship &amp; Turret AI | StarMade Guides"><meta data-rh="true" name="description" content="A ship, station turret or docked entity with a BOBBY AI Module can fly and fight on its own. Only one AI Module is allowed per ship."><meta data-rh="true" property="og:description" content="A ship, station turret or docked entity with a BOBBY AI Module can fly and fight on its own. Only one AI Module is allowed per ship."><link data-rh="true" rel="canonical" href="https://starmade-community.github.io/StarMade-Guides/pre/ships/ship-ai/"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/ships/ship-ai/" hreflang="en"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/ships/ship-ai/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ship & Turret AI","item":"https://starmade-community.github.io/StarMade-Guides/pre/ships/ship-ai"}]}</script><link rel="stylesheet" href="/StarMade-Guides/pre/assets/css/styles.1828d92d.css">
-<script src="/StarMade-Guides/pre/assets/js/runtime~main.0d5488ef.js" defer="defer"></script>
-<script src="/StarMade-Guides/pre/assets/js/main.1ad1af56.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/runtime~main.6dcd2f0a.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/main.abc4d9dd.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -60,6 +60,7 @@
 <li class="">When a Ship AI is hit by an enemy, it turns on the attacker (at most once every 25 seconds).</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-ai-panel">The AI Panel<a href="#the-ai-panel" class="hash-link" aria-label="Direct link to The AI Panel" title="Direct link to The AI Panel" translate="no">​</a></h2>
+<p>The panel has three tabs. Settings marked <em>Ship</em> only matter for Ship and Fleet AI, not turrets.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="general">General<a href="#general" class="hash-link" aria-label="Direct link to General" title="Direct link to General" translate="no">​</a></h3>
 
 
@@ -82,6 +83,8 @@
 
 
 
+<table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Active</strong></td><td>Turns the AI on or off</td></tr><tr><td><strong>Type</strong></td><td>Ship, Turret or Fleet</td></tr><tr><td><strong>Remote Control</strong></td><td>Turrets only: lets the host&#x27;s pilot aim the turrets (see below)</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="targeting">Targeting<a href="#targeting" class="hash-link" aria-label="Direct link to Targeting" title="Direct link to Targeting" translate="no">​</a></h3>
 
 
 
@@ -106,7 +109,71 @@
 
 
 
-<table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Active</strong></td><td>Turns the AI on or off</td></tr><tr><td><strong>Type</strong></td><td>Ship, Turret or Fleet</td></tr><tr><td><strong>Remote Control</strong></td><td>Turrets only: lets the host&#x27;s pilot aim the turrets (see below)</td></tr><tr><td><strong>Priority</strong></td><td>How to choose between targets: Random, Closest, Furthest, Weakest, Strongest, Lightest, Heaviest, Lowest shields, Highest shields</td></tr><tr><td><strong>Keep target until lost</strong></td><td>Stay on one target instead of picking again every scan</td></tr><tr><td><strong>Minimum range</strong></td><td>Ship AI: the distance to keep from its target. <strong>Auto</strong> fights up close</td></tr><tr><td><strong>Maximum range</strong></td><td>Ship AI: how far away it fights from. It can&#x27;t be more than the range of your weapons. <strong>Auto</strong> uses your weapon range</td></tr><tr><td><strong>Multi-Output Fire Mode</strong></td><td><strong>Volley</strong> makes every cannon and missile fire in volleys; <strong>Simultaneous</strong> leaves each weapon&#x27;s own setting</td></tr><tr><td><strong>Missile Damage Prioritization</strong></td><td>Shown when <strong>Missiles</strong> is first in Aim At: shoot the missiles with the Highest or Lowest damage first, or Random</td></tr></tbody></table>
+
+<table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Aim-at priority</strong></td><td>What turrets shoot at, in order (see <a href="#aim-at" class="">Aim At</a>)</td></tr><tr><td><strong>Priority</strong></td><td>How to choose between targets: Random, Closest, Furthest, Weakest, Strongest, Lightest, Heaviest, Lowest shields, Highest shields. For turrets, Random means <a href="#how-turrets-pick-targets" class="">shared targeting</a></td></tr><tr><td><strong>Keep target until lost</strong></td><td>Stay on one target instead of picking again</td></tr><tr><td><strong>Fire weapons at selected friendlies</strong></td><td>Off: weapons hold fire on a friendly Selected Target (repair beams still fire)</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="combat">Combat<a href="#combat" class="hash-link" aria-label="Direct link to Combat" title="Direct link to Combat" translate="no">​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Setting</th><th>Options</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Minimum range</strong></td><td>Auto, or a distance</td><td><em>Ship:</em> the distance to keep from its target. Auto lets the AI choose (see Engagement range)</td></tr><tr><td><strong>Maximum range</strong></td><td>Auto, or a distance</td><td><em>Ship:</em> how far away it fights from. It can&#x27;t be more than the range of your weapons</td></tr><tr><td><strong>Combat movement</strong></td><td><strong>Auto</strong>, Orbit, Hold, Line, Broadside</td><td><em>Ship:</em> Auto picks its movement from the situation (dodges, out-turns, weaves); Orbit circles the target; Hold stays put; Line holds a slot in the fleet flagship&#x27;s battle line; Broadside does that with its best-armed side facing the target</td></tr><tr><td><strong>Engagement range</strong></td><td><strong>Auto</strong>, Kite, Brawl</td><td><em>Ship, Auto movement:</em> Auto learns what works against each enemy; Kite stays just outside the enemy&#x27;s reach; Brawl closes in</td></tr><tr><td><strong>Evasion</strong></td><td><strong>Auto</strong>, Off</td><td><em>Ship, Auto movement:</em> Off flies steady instead of dodging and out-turning</td></tr><tr><td><strong>Multi-Output Fire Mode</strong></td><td>Volley, Simultaneous</td><td><strong>Volley</strong> makes every cannon and missile fire in volleys; <strong>Simultaneous</strong> leaves each weapon&#x27;s own setting</td></tr><tr><td><strong>Missile Damage Prioritization</strong></td><td>Highest, Lowest, Random</td><td>Turrets with <strong>Missiles</strong> in Aim-at: which missiles to shoot down first</td></tr><tr><td><strong>Stance</strong></td><td><strong>Balanced</strong>, Defensive, Aggressive</td><td><em>Ship:</em> when it retreats: at 25% reactor HP, 50%, or never. Also when it backs off to recharge shields: below 25%, 40%, or never. Fleet ships use their fleet&#x27;s stance</td></tr><tr><td><strong>Support allies</strong></td><td><strong>On</strong>, Off</td><td><em>Ship:</em> draws fire off and covers struggling allies of its faction, and retreats to repair ships when damaged</td></tr><tr><td><strong>Support role</strong></td><td><strong>Auto</strong>, Repair, Combat</td><td><em>Ship:</em> a repair ship stays out of the fight and mends allies. Auto: when it has at least as many repair beam blocks as weapon blocks. Repair still needs a repair beam</td></tr></tbody></table>
+<p>Combat movement, Engagement range and Evasion only change how an <strong>Auto</strong>-moving ship flies; a set Minimum range still wins over Engagement range.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="aim-at">Aim At<a href="#aim-at" class="hash-link" aria-label="Direct link to Aim At" title="Direct link to Aim At" translate="no">​</a></h3>
 <p>An ordered list of what <strong>turrets</strong> shoot at: <strong>Selected Target</strong>, <strong>Ships</strong>, <strong>Stations</strong>, <strong>Missiles</strong>, <strong>Astronauts</strong> and <strong>Asteroids</strong>. Turn each one on or off and move it up or down; the turret goes for the first kind it finds. New AIs aim at Ships, Stations and Astronauts.</p>
 <ul>
@@ -118,20 +185,164 @@
 <p>Pick which systems the AI shoots at on its target, in priority order: Reactors, Stabilizers, Chambers, Thrusters, Shield Rechargers, Shield Capacitors. With focus fire off, the AI aims at a random system on the target.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-ship-ai-fights">How Ship AI Fights<a href="#how-ship-ai-fights" class="hash-link" aria-label="Direct link to How Ship AI Fights" title="Direct link to How Ship AI Fights" translate="no">​</a></h2>
 <ul>
-<li class="">It flies to the target and stops a bit inside its weapon range (or at its Minimum range), then circles while firing.</li>
-<li class="">Against targets on a planet it makes <strong>strafing runs</strong> instead: dive, fire, pull up and turn back for another pass.</li>
+<li class="">It flies to the target and fights at the range its settings call for. Against targets on a planet it makes <strong>strafing runs</strong> instead: dive, fire, pull up and turn back for another pass.</li>
 <li class="">A ship armed with only warheads rams its target.</li>
 <li class="">It steers around other ships and gas giants in its way.</li>
-<li class="">When it loses its target it stays where it is and searches again every few seconds. It doesn&#x27;t flee, patrol or go home.</li>
-<li class="">Out of combat it uses its scanner; in combat it uses cloaking, jamming and jump inhibitors if it has them.</li>
-<li class="">With no thrusters it barely moves.</li>
+<li class="">When it loses its target it stays where it is and searches again every few seconds.</li>
+<li class="">It reacts to hits on its shields, not only on its hull.</li>
 </ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="auto-movement">Auto Movement<a href="#auto-movement" class="hash-link" aria-label="Direct link to Auto Movement" title="Direct link to Auto Movement" translate="no">​</a></h3>
+<p>With <strong>Combat movement</strong> on Auto, a ship picks what to do every moment:</p>
+<div class="guide-svg"><svg width="640" height="250" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect x="1" y="1" width="638" height="248" rx="12" fill="#121821" stroke="#2c3b50" stroke-width="2"></rect>
+  <text x="320" y="30" text-anchor="middle" fill="#e8eef7" font-size="19" font-weight="bold">Dodging Fixed Guns</text>
+  <polygon points="90,125 60,105 60,145" fill="#a33"></polygon>
+  <text x="70" y="168" text-anchor="middle" fill="#e08a8a" font-size="12">enemy</text>
+  <polygon points="96,125 560,60 560,190" fill="#a33" fill-opacity="0.13" stroke="#a33" stroke-opacity="0.5"></polygon>
+  <text x="300" y="110" fill="#e08a8a" font-size="12">its gun cone</text>
+  <circle cx="440" cy="125" r="9" fill="#7fdcf2"></circle>
+  <path d="M440 125 L470 160 L500 112 L530 150 L585 205" fill="none" stroke="#7fdcf2" stroke-width="2" stroke-dasharray="5 4"></path>
+  <text x="456" y="230" fill="#7fdcf2" font-size="12">jinks sideways, out of the cone</text>
+  <circle cx="230" cy="215" r="7" fill="#86e6a8"></circle>
+  <path d="M230 215 C 180 225, 140 215, 120 195" fill="none" stroke="#86e6a8" stroke-width="2" stroke-dasharray="5 4"></path>
+  <text x="250" y="219" fill="#86e6a8" font-size="12">out-turns: slides toward its tail</text>
+</svg></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Move</th><th>When</th></tr></thead><tbody><tr><td><strong>Jink</strong></td><td>It is in the enemy&#x27;s gun cone, in reach of its turrets, or was just hit, and the enemy&#x27;s fire can be dodged (cannons fully, missiles partly, beams not at all). Sharp sideways changes of direction, timed to the enemy&#x27;s shot flight time</td></tr><tr><td><strong>Out-turn</strong></td><td>The enemy relies on fixed guns and turns slower than this ship can circle it: it slides toward the enemy&#x27;s tail. Stations and planets can&#x27;t turn at all</td></tr><tr><td><strong>Weave</strong></td><td>Otherwise: a steady side-to-side drift across the enemy&#x27;s line of fire</td></tr><tr><td><strong>Hold</strong></td><td>Evasion is Off</td></tr></tbody></table>
+<p>Its range follows <strong>Engagement range</strong>. On Auto it remembers, for each enemy, which distances went well (damage dealt against damage taken) and moves to a better one when the fight goes badly. With nothing learned yet it kites an enemy it outranges and can keep up with.</p>
+<p>When shields drop low while under fire (see <strong>Stance</strong>), it backs out of the enemy&#x27;s reach until they recharge. With <strong>Support allies</strong> on, ships of one faction draw fire off an ally that is struggling and cover allies that retreat, and a damaged ship that retreats heads for the nearest safe repair ship.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="aiming">Aiming<a href="#aiming" class="hash-link" aria-label="Direct link to Aiming" title="Direct link to Aiming" translate="no">​</a></h3>
+<p>AI ships don&#x27;t hit perfectly:</p>
+<ul>
+<li class="">Fast crossing targets and the AI&#x27;s own turning make it miss more. A target that keeps changing direction is the hardest to hit, because the AI can only lead its steady acceleration.</li>
+<li class="">Holding a steady lock makes it more accurate over about 4 seconds. Switching targets, losing track for a second, or a sudden jink resets that.</li>
+<li class="">Jamming the AI&#x27;s target cuts its accuracy to a tenth. Nebulae and low <a href="#ai-difficulty" class="">skill</a> also hurt it.</li>
+<li class="">Fixed guns on AI ships can only angle their shots a few degrees off the weapon&#x27;s axis (<code>AI_GUN_CORRECTION_DEGREES</code>, 3° by default), so the AI has to point its nose at the target, and only starts a shot once it does. Turrets aren&#x27;t limited.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ai-difficulty">AI Difficulty<a href="#ai-difficulty" class="hash-link" aria-label="Direct link to AI Difficulty" title="Direct link to AI Difficulty" translate="no">​</a></h2>
+<p>AI ships of NPC factions and pirates are only as good as the server&#x27;s <strong>World difficulty</strong> (<code>DIFFICULTY</code>) and your strength allow. The AI on the players&#x27; side always fights at full skill.</p>
+<p>Each world difficulty sets a range of skill. Where an enemy ship sits in that range depends on the strength of the player it fights: a ship&#x27;s power is roughly <code>√(damage per second × (shield capacity + reactor HP))</code>, docked turrets included.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Difficulty</th><th>Skill against the weakest players</th><th>Skill against the strongest</th></tr></thead><tbody><tr><td>Very easy</td><td>0%</td><td>40%</td></tr><tr><td>Easy</td><td>0%</td><td>60%</td></tr><tr><td><strong>Normal</strong></td><td>20%</td><td>100%</td></tr><tr><td>Hard</td><td>50%</td><td>100%</td></tr><tr><td>Very hard</td><td>75%</td><td>100%</td></tr><tr><td>Extreme</td><td>100%</td><td>100%</td></tr></tbody></table>
+<ul>
+<li class="">&quot;Weakest&quot; and &quot;strongest&quot; are set by <code>AI_DIFFICULTY_POWER_LOW</code> (1,000) and <code>AI_DIFFICULTY_POWER_HIGH</code> (1,000,000), on a log scale in between.</li>
+<li class="">It goes by your <strong>strongest ship recently</strong>, not only the one you&#x27;re in: that peak halves every 2 hours. A veteran in a small ship still meets capable enemies for a while.</li>
+<li class="">Skill also scales the attack fleets NPC factions send at you, from 25% of their full size up to all of it.</li>
+</ul>
+<p>Skill decides how accurate the AI is (35% accuracy at 0 skill) and which tricks it uses:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Skill</th><th>The AI also...</th></tr></thead><tbody><tr><td>30%</td><td>Jinks, backs off to recharge shields, jumps out while retreating</td></tr><tr><td>40%</td><td>Learns its range against each enemy, hunts targets that cloak</td></tr><tr><td>50%</td><td>Out-turns, works with its allies, uses its own stealth, boosts its reactor</td></tr><tr><td>60%</td><td>Uses thrust blasts</td></tr><tr><td>70%</td><td>Uses jump inhibitors</td></tr><tr><td>80%</td><td>Follows enemies that jump away</td></tr></tbody></table>
+<p><code>DIFFICULTY</code> takes effect after a server restart.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-turrets-fight">How Turrets Fight<a href="#how-turrets-fight" class="hash-link" aria-label="Direct link to How Turrets Fight" title="Direct link to How Turrets Fight" translate="no">​</a></h2>
 <ul>
 <li class="">Turrets only look for targets <strong>within their weapon range</strong>. The range sliders don&#x27;t affect them.</li>
-<li class="">Turrets lead moving targets (except beam-only turrets).</li>
+<li class="">Turrets lead moving targets with their own guns&#x27; shot speed (except beam-only turrets), and aim with the same tracking as ships.</li>
 <li class="">After 30 seconds without a target, a turret turns back to its starting rotation.</li>
 </ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-turrets-pick-targets">How Turrets Pick Targets<a href="#how-turrets-pick-targets" class="hash-link" aria-label="Direct link to How Turrets Pick Targets" title="Direct link to How Turrets Pick Targets" translate="no">​</a></h3>
+<p>Within the first Aim-at entry that has targets:</p>
+<ul>
+<li class=""><strong>Keep target until lost</strong> on: it stays on its target.</li>
+<li class=""><strong>Priority: Random</strong> (the default) is shared targeting. Each turret weighs every enemy by how much damage it has done to the ship lately and how big it is, divides that by the number of the ship&#x27;s other turrets already on it, and prefers targets in front of it. The worst attacker and the biggest ships draw several turrets; a swarm of small ships gets about one turret each.</li>
+<li class=""><strong>Any other Priority:</strong> the enemy doing the most damage to the ship first, and the chosen priority if nobody is.</li>
+</ul>
+<p>Once a second, a turret switches if an attacker in range is clearly (1.5×) more worth shooting than its current target.</p>
+<p><strong>Point defense:</strong> turrets with <strong>Missiles</strong> in Aim-at shoot first at missiles that are coming at this ship (homing on it or flying into it), spread over the turrets so they don&#x27;t all fire at one. With <strong>Missile Damage Prioritization</strong> on Random, the missile that will hit soonest comes first.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="remote-control">Remote Control<a href="#remote-control" class="hash-link" aria-label="Direct link to Remote Control" title="Direct link to Remote Control" translate="no">​</a></h3>
 <p>With <strong>Remote Control</strong> on, the pilot of the host ship can select <strong>Turret Control</strong> on the hotbar. The turrets then aim wherever the pilot looks and fire when they click. With another slot selected, the turrets go back to picking their own targets.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="weapons-the-ai-uses">Weapons the AI Uses<a href="#weapons-the-ai-uses" class="hash-link" aria-label="Direct link to Weapons the AI Uses" title="Direct link to Weapons the AI Uses" translate="no">​</a></h2>
@@ -167,6 +378,6 @@
 
 
 <table><thead><tr><th>Action</th><th>How</th></tr></thead><tbody><tr><td>Turn turret and docked AI on / off</td><td><code>,</code> while flying</td></tr><tr><td>Reset turrets to their starting rotation</td><td><code>.</code> while flying</td></tr><tr><td>Turrets On / Off, Act. all / Deact. all (non-turrets)</td><td><strong>Docks</strong> section of the structure panel</td></tr><tr><td>Activate / Deactivate all AI turrets or docked AI</td><td>Rail Speed Controller panel</td></tr></tbody></table>
-<p><code>,</code> only affects docked entities that have an AI Module.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/StarMade-Community/StarMade-Guides/edit/pre/docs/02-ships/10-ship-ai.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/StarMade-Guides/pre/ships/armor-and-damage/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Armor &amp; Damage</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/StarMade-Guides/pre/world/navigation/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Navigation</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#setting-up-ai" class="table-of-contents__link toc-highlight">Setting Up AI</a></li><li><a href="#types" class="table-of-contents__link toc-highlight">Types</a></li><li><a href="#who-the-ai-attacks" class="table-of-contents__link toc-highlight">Who the AI Attacks</a></li><li><a href="#the-ai-panel" class="table-of-contents__link toc-highlight">The AI Panel</a><ul><li><a href="#general" class="table-of-contents__link toc-highlight">General</a></li><li><a href="#aim-at" class="table-of-contents__link toc-highlight">Aim At</a></li><li><a href="#focus-fire" class="table-of-contents__link toc-highlight">Focus Fire</a></li></ul></li><li><a href="#how-ship-ai-fights" class="table-of-contents__link toc-highlight">How Ship AI Fights</a></li><li><a href="#how-turrets-fight" class="table-of-contents__link toc-highlight">How Turrets Fight</a><ul><li><a href="#remote-control" class="table-of-contents__link toc-highlight">Remote Control</a></li></ul></li><li><a href="#weapons-the-ai-uses" class="table-of-contents__link toc-highlight">Weapons the AI Uses</a></li><li><a href="#controlling-docked-ai-from-the-host" class="table-of-contents__link toc-highlight">Controlling Docked AI from the Host</a></li></ul></div></div></div></div></main></div></div></div></div>
+<p><code>,</code> only affects docked entities that have an AI Module.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/StarMade-Community/StarMade-Guides/edit/pre/docs/02-ships/10-ship-ai.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/StarMade-Guides/pre/ships/armor-and-damage/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Armor &amp; Damage</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/StarMade-Guides/pre/world/navigation/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Navigation</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#setting-up-ai" class="table-of-contents__link toc-highlight">Setting Up AI</a></li><li><a href="#types" class="table-of-contents__link toc-highlight">Types</a></li><li><a href="#who-the-ai-attacks" class="table-of-contents__link toc-highlight">Who the AI Attacks</a></li><li><a href="#the-ai-panel" class="table-of-contents__link toc-highlight">The AI Panel</a><ul><li><a href="#general" class="table-of-contents__link toc-highlight">General</a></li><li><a href="#targeting" class="table-of-contents__link toc-highlight">Targeting</a></li><li><a href="#combat" class="table-of-contents__link toc-highlight">Combat</a></li><li><a href="#aim-at" class="table-of-contents__link toc-highlight">Aim At</a></li><li><a href="#focus-fire" class="table-of-contents__link toc-highlight">Focus Fire</a></li></ul></li><li><a href="#how-ship-ai-fights" class="table-of-contents__link toc-highlight">How Ship AI Fights</a><ul><li><a href="#auto-movement" class="table-of-contents__link toc-highlight">Auto Movement</a></li><li><a href="#aiming" class="table-of-contents__link toc-highlight">Aiming</a></li></ul></li><li><a href="#ai-difficulty" class="table-of-contents__link toc-highlight">AI Difficulty</a></li><li><a href="#how-turrets-fight" class="table-of-contents__link toc-highlight">How Turrets Fight</a><ul><li><a href="#how-turrets-pick-targets" class="table-of-contents__link toc-highlight">How Turrets Pick Targets</a></li><li><a href="#remote-control" class="table-of-contents__link toc-highlight">Remote Control</a></li></ul></li><li><a href="#weapons-the-ai-uses" class="table-of-contents__link toc-highlight">Weapons the AI Uses</a></li><li><a href="#controlling-docked-ai-from-the-host" class="table-of-contents__link toc-highlight">Controlling Docked AI from the Host</a></li></ul></div></div></div></div></main></div></div></div></div>
 </body>
 </html>
