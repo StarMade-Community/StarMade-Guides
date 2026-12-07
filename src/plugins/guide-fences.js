@@ -32,8 +32,21 @@ function caption(p) {
 	addClass(p, 'guide-caption');
 }
 
+// Docusaurus reads ":Name" as a text directive, which splits "![block:Name]" apart: put plain ones back as text.
+function undirective(children) {
+	return children.reduce((out, c) => {
+		const plain = c.type === 'textDirective' && !c.children?.length && !Object.keys(c.attributes ?? {}).length;
+		const node = plain ? { type: 'text', value: `:${c.name}` } : c;
+		const prev = out.at(-1);
+		if (node.type === 'text' && prev?.type === 'text') prev.value += node.value;
+		else out.push(node);
+		return out;
+	}, []);
+}
+
 function walk(node) {
 	if (!node.children) return;
+	node.children = undirective(node.children);
 	if (node.type === 'paragraph') caption(node);
 	node.children.forEach((child, i) => {
 		const next = node.children[i + 1], align = next?.type === 'text' && /^\{align=(left|right|center)\}/.exec(next.value);
