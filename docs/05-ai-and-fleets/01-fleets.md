@@ -69,8 +69,7 @@ Issue commands from the Fleet Panel. Commands are grouped below by function.
 
 | Command | Behaviour |
 |---------|-----------|
-| **Cloak / Uncloak** | All capable ships engage or disengage cloaking |
-| **Jam / Unjam** | All capable ships enable or disable radar jamming |
+| **Activate / Disable Fleet Stealth** | All capable ships turn their Stealth Systems on or off |
 | **Interdict / Stop Interdict** | All capable ships enable or disable FTL interdiction |
 
 ### Trade
