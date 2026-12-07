@@ -105,7 +105,17 @@ Each fleet has a combat engagement setting that controls unprompted aggression:
 
 ### Combined Targeting
 
-When **combined targeting** is enabled, all fleet members share the flagship's current target. Every ship in the fleet focuses fire on the same enemy, updated every second. This is effective for quickly destroying individual targets but leaves other nearby threats unaddressed.
+The **Targeting: combined / separate** button switches it. When **combined targeting** is enabled, all fleet members share the flagship's current target. Every ship in the fleet focuses fire on the same enemy, updated every second. This is effective for quickly destroying individual targets but leaves other nearby threats unaddressed.
+
+## More Fleet Orders
+
+| Order | Page |
+|-------|------|
+| **Cargo Route**: haul cargo between your stations on its own | [Cargo Routes](02-cargo-routes.md) |
+| **Shipyard Repair**: rebuild the fleet's ships at one of your shipyards | [Shipyard Repairs](03-shipyard-repairs.md) |
+| **Tactic: ...** and the map's fleet wheel: hold, encircle, escort, escape... | [Fleet Tactics](04-fleet-tactics.md) |
+
+A [Fleet Console](02-cargo-routes.md#fleet-console) block shows a fleet's status on a display and takes orders from logic.
 
 ## Carrier Recall
 
