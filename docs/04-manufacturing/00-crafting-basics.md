@@ -16,7 +16,7 @@ Some naturally-occurring blocks, such as water, ice, lava, dirt, plants, and pla
 
 Once you have a supply of refined materials, the next step is to transform them into useful Components. Components are pieces such as sturdy frames and advanced circuitry, that comprise the various blocks you can build with.
 
-The **Component Assembler** factory is the primary means to produce Components from their constituent raw materials.
+The **Component Fabricator** factory is the primary means to produce Components from their constituent raw materials.
 
 Components with an orange background are "Tier 1" components. They are made from Metal Mesh, Crystal Composite, and/or natural materials. Most basic blocks such as power, thrust, & salvage beams can be produced using only these ubiquitous components.
 Components with a blue background are "Tier 2" components. These more advanced components are manufactured using specialized material capsules.

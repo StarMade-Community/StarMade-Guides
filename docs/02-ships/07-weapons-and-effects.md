@@ -65,11 +65,11 @@ By linking a **Secondary Weapon** computer and modules to a **Primary Weapon**, 
 
 ## Effect System
 
-Connecting certain **effect systems** to a weapon computer changes the damage type distribution (Kinetic, Heat, EM). This will make a weapon stronger against one type of defenses and weaker against the others. At a 1:1 **Primary Weapon** to **Effect System** ratio, the damage will be increased by 33.3% for the specified damage type and reduced by 16.6% for the other two types. A **primary weapon** can be linked to both a **secondary weapon** and an **effect system** at the same time. 
+Connecting certain **effect systems** to a weapon computer changes the damage type distribution (Kinetic, Thermal, EM). This will make a weapon stronger against one type of defenses and weaker against the others. At a 1:1 **Primary Weapon** to **Effect System** ratio, the damage will be increased by 33.3% for the specified damage type and reduced by 16.6% for the other two types. A **primary weapon** can be linked to both a **secondary weapon** and an **effect system** at the same time. 
 
 Each weapon type has a different default **damage distribution**, making them better suited for dealing with different types of targets.
 
-| Weapon Type | Kinetic | Heat | EM |
+| Weapon Type | Kinetic | Thermal | EM |
 |-------------|---------|------|----|
 | Cannons | 50% | 16.6% | 33.3% |
 | Damage Beams | 16.6% | 33.3% | 50% |
@@ -82,7 +82,7 @@ See the [Armor & Damage guide](09-armor-and-damage.md) for how damage types inte
 1. Open the Weapon Panel (`G`).
 2. Find your primary weapon computer in the list.
 3. Drag the secondary weapon computer into the **secondary slot** of the primary.
-4. The coloured borders on the computers in the world indicate the connection.
+4. The colored borders on the computers in the world indicate the connection.
 
 To unlink, drag the secondary out of its slot and drop it in the **unlink box**.
 
@@ -102,9 +102,9 @@ If a ship's **Missile Capacity** is not full, it will start reloading, with the 
 
 Like Heat Sinks and weapons themselves, each **Missile Capacity Module** added gives diminishing returns, with the first few blocks giving a lot of **Missile Capacity**, but further capacity requiring exponentially more modules for each additional unit. This creates a soft cap on the number of missiles that a single ship can actually fire in a single volley.
 
-## Projectile Colour
+## Projectile Color
 
-Link a **Light Source** block to a weapon computer (using `C` to select, then `V` to connect) to change the colour of that weapon's projectiles to match the light colour.
+Link a **Light Source** block to a weapon computer (using `C` to select, then `V` to connect) to change the color of that weapon's projectiles to match the light color.
 
 # Utility Weapons 
 

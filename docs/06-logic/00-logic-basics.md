@@ -31,7 +31,7 @@ All logic connections use the same two-step process:
 | 1 | `C` | **Select** the block that will *send* the signal |
 | 2 | `V` | **Connect** the selected block to the block that will *receive* the signal |
 
-A visual indicator (coloured box) appears on connected blocks to show the connection.
+A visual indicator (colored box) appears on connected blocks to show the connection.
 
 To remove a connection, select the source block with `C` again and then press `V` on the connection target while it is already connected.
 
@@ -177,6 +177,46 @@ Doors, lights, logic blocks, Fleet Stations and other blocks that can be switche
 - **Reactor switching** — a button on the bridge cycles between combat and travel reactor configurations.
 - **Shipyard automation** — logic triggers spawn a design when resources are ready.
 - **Warp gate networks** — command modules set destination coordinates before activating the gate.
+
+## Wireless Transceiver
+
+The **Wireless Transceiver** sends logic signals and Display Module text across the galaxy, with no links needed between the two ends. Press `R` on it to set:
+
+- **Channel name** and **password**. Transceivers with the same channel name and password share a channel.
+- **Transmit** or **Receive** mode.
+
+In **Transmit** mode, a logic signal into the transceiver turns the channel on or off. When the channel turns on, the text of a Display Module placed next to the transceiver is sent too.
+
+In **Receive** mode, the transceiver follows the channel and passes it on to the blocks it is linked to. Received text is written into linked Display Modules.
+
+## Waypoint Marker
+
+The **Waypoint Marker** marks its position on the navigation HUD while it is active. Switch it on with a logic signal or from its `R` dialog, where you also set:
+
+- The **marker text** (left blank, it shows the structure's name).
+- Who can see it: your **faction**, your **faction and allies**, or **everyone**.
+
+Permission Modules next to the marker decide who else may edit it. On a structure with no faction, the marker is visible to everyone. While inactive it is purely decorative.
+
+## Sensors
+
+A **Sensor** checks the condition of a linked system and sends a signal through a touching Activation Block. Besides reactors, shields, doors, the stealth computer, the jump drive and cargo, it can read:
+
+- **Heat Sinks:** how full of heat your ship is, from 0% (cool) to 100% (no heat capacity left).
+- **Missile Capacity Modules:** your ship's missile capacity.
+
+## Display Module Variables
+
+Display Modules can show live ship values with variables in square brackets. Besides the existing variables, these are new:
+
+| Variable | Shows |
+|----------|-------|
+| `[power:category]` | Power use of one category, in e/s |
+| `[powerPercent:category]` | Power use of one category, as a percentage of reactor recharge |
+| `[heatCapacity]` / `[heatCapacityMax]` | Current and maximum heat capacity |
+| `[repairCapacity]` / `[repairCapacityMax]` | Current and maximum repair paste capacity |
+
+Power categories: `thrust`, `shields`, `jumpdrive`, `cannons`, `beams`, `missiles`, `pulse`, `scanner`, `stealth`, `miningbeams`, `supportbeams` and `warpgate`. The Display Module's edit dialog lists every variable.
 
 ## Tips
 

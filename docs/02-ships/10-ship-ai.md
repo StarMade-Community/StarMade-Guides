@@ -77,7 +77,7 @@ Combat movement, Engagement range and Evasion only change how an **Auto**-moving
 An ordered list of what **turrets** shoot at: **Selected Target**, **Ships**, **Stations**, **Missiles**, **Astronauts** and **Asteroids**. Turn each one on or off and move it up or down; the turret goes for the first kind it finds. New AIs aim at Ships, Stations and Astronauts.
 
 - **Selected Target:** the target the host's pilot has pinned for the AI (`X` while flying), or the host AI's own target.
-- **Missiles:** point defence. Turrets shoot down enemy missiles in range.
+- **Missiles:** point defense. Turrets shoot down enemy missiles in range.
 - **Asteroids:** a turret with salvage beams mines nearby asteroids.
 
 ### Focus Fire

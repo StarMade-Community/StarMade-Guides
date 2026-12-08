@@ -7,7 +7,7 @@ Every ship needs a power reactor to run its systems. This guide covers how to bu
 | Block | Role |
 |-------|------|
 | **Reactor Power** | Generates power. More blocks = more power regen and a higher reactor level. |
-| **Reactor Stabilizer** | Keeps the reactor stable. Below 100% stability the ship takes extra damage. |
+| **Reactor Stabilizer** | Keeps the reactor stable. The lower your stability, the sooner a damaged ship starts losing systems. |
 | **Reactor Conduit** | Connects chambers to the reactor (see [Chambers](04-chambers.md)). |
 
 ## Building a Reactor
@@ -39,14 +39,14 @@ Stability compares your stabilizers to the size of your active reactor:
 - Stabilizers can go **anywhere on the ship** — distance and direction from the reactor don't matter.
 - Only your **20 largest stabilizer groups** count, so don't scatter them as single blocks all over the hull.
 
-Stability does not reduce your power output, but below 100% your ship takes **extra damage** from beams and explosions (missiles and explosive effects). Cannon hits are not affected.
+Stability does not reduce your power output. Instead, it decides how much damage your ship can take before its systems start failing. As a ship loses blocks, it passes these thresholds of remaining hull HP:
 
-| Stability | Damage taken |
+| Remaining HP (at 100% stability) | Effect |
 |-----------|--------------|
-| 100% | Normal |
-| 90% | About 3× |
-| 50% | About 11× |
-| 0% | 21× |
+| 45% | Control loss |
+| 40% | Overheating; power, shields and thrust shut down |
+
+The lower your stability, the higher these thresholds climb. At 0% stability they reach 95%, so a poorly stabilized ship can start overheating after losing only a few blocks.
 
 > **Tip:** Always aim for 100% stability. You can check it in the ship's reactor panel. Losing stabilizers in combat lowers it, so a few spare stabilizers buy you margin.
 

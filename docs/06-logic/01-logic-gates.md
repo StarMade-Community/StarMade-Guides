@@ -4,7 +4,7 @@ Building on the basics of [activation blocks and connections](00-logic-basics.md
 
 ## Logic Gate Blocks
 
-| Block | Behaviour |
+| Block | Behavior |
 |-------|-----------|
 | **NOT** | Inverts the input signal |
 | **AND** | ON only when ALL inputs are ON |

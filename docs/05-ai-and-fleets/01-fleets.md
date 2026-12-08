@@ -40,7 +40,7 @@ Issue commands from the Fleet Panel. Commands are grouped below by function.
 
 ### Movement
 
-| Command | Behaviour |
+| Command | Behavior |
 |---------|-----------|
 | **Idle** | Fleet holds position and ignores enemies |
 | **Move** | Fleet moves to the specified sector |
@@ -49,7 +49,7 @@ Issue commands from the Fleet Panel. Commands are grouped below by function.
 
 ### Combat
 
-| Command | Behaviour |
+| Command | Behavior |
 |---------|-----------|
 | **Attack** | Fleet moves to target sector and engages enemy ships |
 | **Defend** | Fleet moves to sector and attacks nearby enemies; will not chase more than 2 sectors |
@@ -59,7 +59,7 @@ Issue commands from the Fleet Panel. Commands are grouped below by function.
 
 ### Utility
 
-| Command | Behaviour |
+| Command | Behavior |
 |---------|-----------|
 | **Mine** | All non-flagship ships mine asteroids in the current sector |
 | **Carrier Recall** | All ships return to the pickup rails of the last carrier they docked with |
@@ -67,14 +67,14 @@ Issue commands from the Fleet Panel. Commands are grouped below by function.
 
 ### Stealth & EW
 
-| Command | Behaviour |
+| Command | Behavior |
 |---------|-----------|
 | **Activate / Disable Fleet Stealth** | All capable ships turn their Stealth Systems on or off |
 | **Interdict / Stop Interdict** | All capable ships enable or disable FTL interdiction |
 
 ### Trade
 
-| Command | Behaviour |
+| Command | Behavior |
 |---------|-----------|
 | **Trade (NPC)** | Fleet moves to fulfill a trade order between two locations |
 | **Trade (Active)** | Fleet actively seeks trade runs |
@@ -82,9 +82,9 @@ Issue commands from the Fleet Panel. Commands are grouped below by function.
 
 ## Formation Modes
 
-Two formation commands keep ships in organised positions relative to the flagship:
+Two formation commands keep ships in organized positions relative to the flagship:
 
-| Formation | Behaviour |
+| Formation | Behavior |
 |-----------|-----------|
 | **Sentry Formation** | Holds formation while idle; if enemies are spotted, ships will break out of formation and attack. |
 | **Idle Formation** | Holds formation without engaging enemies |
@@ -97,7 +97,7 @@ While ships cannot currently engage enemies and remain in formation, the **Idle 
 
 Each fleet has a combat engagement setting that controls unprompted aggression:
 
-| Setting | Behaviour |
+| Setting | Behavior |
 |---------|-----------|
 | **Sometimes Engage** *(default)* | Fleet engages enemies opportunistically |
 | **Always Engage** | Fleet attacks all enemies on sight |

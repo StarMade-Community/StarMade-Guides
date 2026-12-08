@@ -1,6 +1,6 @@
 # Shields
 
-Shields are your ship's first layer of defence. All incoming damage hits shields before reaching your hull and blocks. When shields are depleted they enter a **Shield Outage** before recharging.
+Shields are your ship's first layer of defense. All incoming damage hits shields before reaching your hull and blocks. When shields are depleted they enter a **Shield Outage** before recharging.
 
 ```svg
 <svg width="640" height="262" viewBox="0 0 640 262" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -46,7 +46,7 @@ Every contiguous group of **Shield Capacitors** forms a **Capacity Bank.** A sin
 
 Shield Capacitors slowly 'leak' away stored shield HP if not replenished constantly. Each point of **Shield Capacity** requires 0.004 points of **Shield Upkeep** per second. This equates to 1 point per block of **Shield Capacitors**. If **Shield Recharge** is less than the **Shield Upkeep** cost, the shield system will drain itself until it reaches zero HP.
 
-## Recharge Behaviour
+## Recharge Behavior
 
 A **Shield Recharger** group that has not taken any damage for the last 1 minute will recharge at its full rate regardless of how much **Shield Capacity** the group currently has.
 

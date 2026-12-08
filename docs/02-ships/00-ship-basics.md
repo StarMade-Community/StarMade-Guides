@@ -19,7 +19,7 @@ Press `Z` to toggle between flight mode and build mode while inside a ship.
 
 Every ship has three resource bars visible in the HUD:
 
-| Bar | Colour | Description |
+| Bar | Color | Description |
 |-----|--------|-------------|
 | **Hull / HP** | Red | Total hull health. Reaches zero → ship destroyed |
 | **Shield** | Blue | Absorbs incoming damage before hull is hit |

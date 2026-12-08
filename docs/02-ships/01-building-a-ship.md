@@ -61,6 +61,6 @@ See [Catalog & Blueprints](../07-multiplayer/01-catalog-and-blueprints.md) for t
 ## Good Building Practices
 
 - Build **symmetrically** — symmetrical builds are faster and easier to keep visually balanced. Use symmetry planes (see [Advanced Building](../01-building/00-advanced-building.md)) to mirror blocks automatically.
-- **Protect your reactor** — the reactor is your ship's most critical system. Surround it with other systems, hull, and armour.
+- **Protect your reactor** — the reactor is your ship's most critical system. Surround it with other systems, hull, and armor.
 - **Protect systems computers** — a destroyed weapon computer block disables that entire weapon system.
 - Use **build mode fast movement** (`Left Shift`) to move quickly around large ships.

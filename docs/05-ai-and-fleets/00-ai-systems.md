@@ -47,7 +47,7 @@ The ship is now their home and they will move with it when it travels.
 Press the **AI Config Panel key** (check key bindings) to open the full crew panel. In the **Crew** tab you can:
 - Rename crew members
 - Remove crew members
-- Adjust individual behaviour settings
+- Adjust individual behavior settings
 
 ### Limits
 

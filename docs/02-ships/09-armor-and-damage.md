@@ -9,14 +9,14 @@ All damage in StarMade is split across three types:
 | Type | Description |
 |------|-------------|
 | **Kinetic** | Physical impact; most effective against unarmored system blocks |
-| **Heat** | Thermal damage; most effective against armored hull blocks |
+| **Thermal** | Heat damage; most effective against armored hull blocks |
 | **EM** | Electromagnetic; most effective against shields |
 
-Different weapons deal different mixes of these types. The **Damage Beam**, for example, is heavily EM (≈50% EM, ≈33% Heat, ≈17% Kinetic), making it more effective against shield-heavy targets. Effect blocks connected to a weapon computer can shift its damage type distribution.
+Different weapons deal different mixes of these types. The **Damage Beam**, for example, is heavily EM (≈50% EM, ≈33% Thermal, ≈17% Kinetic), making it more effective against shield-heavy targets. Effect blocks connected to a weapon computer can shift its damage type distribution.
 
 Systems, armor, and shields each have one heavy resistance, one slight resistance, and one damage type with no resistance.
 
-| Type | Kinetic Resistance | Heat Resistance | EM Resistance |
+| Type | Kinetic Resistance | Thermal Resistance | EM Resistance |
 |-|-|-|-|
 | Systems | 0% | 15% | 10% |
 | Armor | 10% | 0 % | 15% |
@@ -24,9 +24,9 @@ Systems, armor, and shields each have one heavy resistance, one slight resistanc
 
 ## Armor Blocks
 
-**Basic Armor** blocks provide structural protection. They come in multiple colours (Grey, White, Dark Grey, Black, and many more) and shapes (full block, wedge, corner, hepta, tetra, 1/4, 1/2, 3/4 slab) for hull construction.
+**Basic Armor** blocks provide structural protection. They come in multiple colors (Grey, White, Dark Grey, Black, and many more) and shapes (full block, wedge, corner, hepta, tetra, 1/4, 1/2, 3/4 slab) for hull construction.
 
-All armour colors and shapes have the same combat stats per block; the shape variants are purely for aesthetics and hull smoothing.
+All armor colors and shapes have the same combat stats per block; the shape variants are purely for aesthetics and hull smoothing.
 
 **Standard Armor** and **Advanced Armor** offer greater armor value per block but are heavier and more expensive to craft. **Advanced Armor** has lower total HP, but much higher armor value, making it stronger overall. 
 
@@ -73,6 +73,6 @@ Bomb damage is still absorbed by raw block hitpoints, however, so Basic and Stan
 
 ## Effect Blocks and Damage Type Shifting
 
-Linking **effect blocks** to a weapon computer shifts the weapon's Kinetic/Heat/EM distribution. Different armor tiers and special block types may have varying resistances to each damage type — this is exposed in the block properties panel in build mode.
+Linking **effect blocks** to a weapon computer shifts the weapon's Kinetic/Thermal/EM distribution. Different armor tiers and special block types may have varying resistances to each damage type — this is exposed in the block properties panel in build mode.
 
 > Effect block combinations and exact resistances are configurable on servers and may vary.

@@ -1,6 +1,6 @@
 # Factions
 
-Factions let players group together, protect their ships and stations, declare wars, and organise with ranks and permissions.
+Factions let players group together, protect their ships and stations, declare wars, and organize with ranks and permissions.
 
 ## Creating or Joining a Faction
 
@@ -71,7 +71,7 @@ A station claimed by a faction can be designated as the faction's **Homebase** (
 
 > **The homebase and everything docked to it are invulnerable to damage.**
 
-This makes the homebase the safest location for your most valuable assets. Choose its location and defences carefully — it is the heart of your faction.
+This makes the homebase the safest location for your most valuable assets. Choose its location and defenses carefully — it is the heart of your faction.
 
 ## Faction Chat
 

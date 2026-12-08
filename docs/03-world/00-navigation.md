@@ -4,7 +4,7 @@ The StarMade universe is vast. Understanding its structure and using the navigat
 
 ## Universe Structure
 
-The universe is organised into **sectors** grouped into **systems**.
+The universe is organized into **sectors** grouped into **systems**.
 
 ### Sectors
 
@@ -18,13 +18,24 @@ A **sector** is the basic unit of space. Your current sector coordinates (`[X, Y
 
 ### Systems
 
-A **system** is a 16 × 16 × 16 cube of sectors. **Stars** and **wormholes** are always located near the centre of their respective System. Resources and encounter types vary depending on how far a sector is from the star.
+A **system** is a 16 × 16 × 16 cube of sectors. **Stars** and **wormholes** are always located near the center of their respective System. Resources and encounter types vary depending on how far a sector is from the star.
 
 > **Distance from the star affects asteroid types.** Rare mineral asteroids are more likely to appear in sectors farther from the star.
 
 ## The Navigation Panel
 
 Press `N` to open the Navigation Panel. It lists every object in your current and adjacent sectors.
+
+### Map
+
+The top of the Navigation panel holds a map of your surroundings:
+
+- **In space** it is the space radar. The mouse wheel zooms, right-drag turns and tips the view, and left-click selects a contact.
+- **At a planet** it is the planet's terrain map. The wheel zooms, left-drag pans, and right-drag rotates the map (north is up until you turn it). Left-click a structure or marker to select it.
+- **Reset view** returns the map to its default view.
+- **Place waypoint** (beside Reset view): left-click the terrain to set a surface waypoint, or click its marker to clear it.
+
+Selecting an entry in the list centers the map on it.
 
 ### Filters
 
@@ -33,7 +44,7 @@ Use the filter checkboxes to show or hide:
 - Asteroids
 - Stations
 - Ships (player and NPC)
-- Radar beacons
+- Beacons
 
 ### Selecting a Target
 
@@ -81,6 +92,6 @@ Guild contracts into risky space pay extra. See [Danger Pay](../08-guilds/01-con
 ## Practical Tips
 
 - Your starting sector usually contains a **Trading Guild station** — check the navigation panel immediately to locate it.
-- Asteroid field sectors are clearly visible in space; approach any dark-coloured irregular objects.
+- Asteroid field sectors are clearly visible in space; approach any dark-colored irregular objects.
 - When travelling long distances, set a waypoint and use full thrust (`W` held). Ships have a natural speed cap per sector, but there is no global travel limit.
 - You can **select an entity** in the world directly by looking at it and pressing `F` — this selects it in the HUD without opening the nav panel.

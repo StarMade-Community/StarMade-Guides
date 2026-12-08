@@ -6,22 +6,22 @@ Raw resources are the foundation of everything you build. There are four familie
 
 | Type | Appearance | Found On |
 |------|-----------|----------|
-| **Ores** | Coloured rock chunks | Asteroids, planet surfaces |
+| **Ores** | Colored rock chunks | Asteroids, planet surfaces |
 | **Crystal Shards** | Glittering crystals | Asteroids, planet surfaces |
-| **Gases** | Colourful wisps | Gas Giant atmospheres, Nebulae |
+| **Gases** | Colorful wisps | Gas Giant atmospheres, Nebulae |
 | **Exotic Materials** | Various | Various |
 
-Each resource type has a different colour and name (e.g. Threns Ore, Varat Shards). For basic crafting, the specific type matters less than whether it is an ore or a shard — you just need enough of both to start.
+Each resource type has a different color and name (e.g. Threns Ore, Varat Shards). For basic crafting, the specific type matters less than whether it is an ore or a shard — you just need enough of both to start.
 
 ## Where to Find Resources
 
 ### Asteroids
 
-Asteroid fields appear as clusters of irregular objects in space. Asteroids contain pockets of Ores and Crystal Shards on their surfaces and throughout their interiors, identifiable by colour.
+Asteroid fields appear as clusters of irregular objects in space. Asteroids contain pockets of Ores and Crystal Shards on their surfaces and throughout their interiors, identifiable by color.
 
 ### Nebulae
 
-Nebulae are massive coloured clouds of plasma, covering several star systems. Depending on the nebula type, ships within nebulae may experience various adverse effects, but will not be directly damaged.
+Nebulae are massive colored clouds of plasma, covering several star systems. Depending on the nebula type, ships within nebulae may experience various adverse effects, but will not be directly damaged.
 Gaseous resources can be harvested from Nebulae using a Gas Harvester.
 
 Space Stations within Nebulae can also accumulate resources passively from them using an Ambient Gas Extractor.
@@ -65,12 +65,12 @@ To harvest gases, build a **Gas Harvester Computer** and **Gas Harvester Modules
 
 ### With an Extractor base
 
-Some locations throughout the galaxy have resources available to passively extract. Information about these locations can be obtained via the Long Range Scanner, with certain Recon Chamber upgrades.
+Some locations throughout the galaxy have resources available to passively extract. Information about these locations can be obtained via the Astro Scanner with the Deep Core Scanner chamber.
 
 Once you have found a passive resource node, resources can be harvested using the appropriate extractor. Nebulae and Gas Giant planets can be harvested using the Ambient Gas Extractor on a Space Station nearby, whereas terrestrial planets require the Deep Core Extractor.
 Connecting Factory Enhancers to your Extractor will increase its potential resource extraction rate, however each node has a maximum amount of resources that can be extracted per cycle ***regardless of enhancers***.
 
-Multiple passive extractors draining from one source node will split harvested resources amongst themselves proportionate to the amount of enhancers connected to them.
+Multiple passive extractors draining from one source node will split harvested resources amongst themselves in proportion to each extractor's strength (its base strength plus its enhancers).
 Extraction will continue even while the structure is unloaded.
 
 ## Processing Raw Materials
@@ -79,4 +79,4 @@ Resources in their raw form cannot be used directly — they must be processed i
 
 See [Crafting Basics](../04-manufacturing/00-crafting-basics.md) for the full processing chain.
 
-Both Metal Mesh and Crystal Circuit are the base ingredients for nearly every craftable block in the game.
+Both Metal Mesh and Crystal Composite are the base ingredients for nearly every craftable block in the game.
