@@ -63,6 +63,10 @@ At any **shop** you can purchase and spawn a blueprint:
 
 Blueprints are essentially "recipes" — the game deducts the required blocks from your inventory each time you spawn one. The design is saved permanently; you can spawn it as many times as you can afford the materials.
 
+## Designs for Sale
+
+Some catalog entries are listed by their designers through the Shipwrights guild. Their price includes a design fee on top of the block cost, and part of it goes to the designer as a royalty. Buyers from outside the designer's faction can rate them. See [The Design Market](../08-guilds/01-contracts.md#the-design-market).
+
 ## Sharing Blueprints Across Servers
 
 Local blueprints are stored in your `StarMade/blueprints/` folder as `.sment` files. You can:

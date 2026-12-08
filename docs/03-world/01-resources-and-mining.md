@@ -43,6 +43,8 @@ Bases built on Terrestrial Planets can also accumulate solid resources passively
 ### Wreckage
 
 A ship that is Overheating, or any unclaimed Space Station, can be harvested for blocks via the Salvage Beam.
+
+When a ship's overheat runs out it isn't destroyed. It stays behind as an ownerless **wreck** for 24 hours (counted while its sector is loaded; servers set this with `WRECK_LIFETIME_HOURS`, and 0 destroys ships as before). Its crew is lost and it leaves its faction and fleet. Anyone may salvage it, or board it and reboot it to take it. Salvaging wrecks and derelicts earns standing with the [Reclaimers](../08-guilds/00-guilds.md), and sometimes turns up a sealed cargo container they'll pay for.
 Any blocks obtained from wrecks can be used as-is or broken down into valuable Components via the Block Recycler factory.
 
 Ancient, abandoned, & decayed stations can be occasionally found floating throughout the cosmos, however upon salvage their blocks only yield Scrap Metal and Scrap Composite that must be restored to a usable state via the Micro Reprocessor.

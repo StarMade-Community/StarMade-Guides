@@ -101,6 +101,8 @@ So a hauler that should only carry ore gets an ore filter on its own storage, an
 | **LOOP: ON** / **LOOP: OFF (STOP AT END)** | Start again from the first stop, or end the route after the last |
 | **EDIT AS TEXT** | Switch to the text form below |
 
+The **Leg safety** column shows the most dangerous system on the straight line into each stop, from the stop before it (or from the last stop, on a loop): **Safe**, **Unclaimed** or **Dangerous**, with ", raided" for a system raided in the last day. It uses the same colors as the map's route safety tint. A stop whose station can't be found shows "unknown". See [Dangerous Space](../03-world/00-navigation.md#dangerous-space).
+
 Saving a route with no stops ends it.
 
 ### Leave Conditions

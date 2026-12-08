@@ -45,3 +45,5 @@ Every ship has three resource bars visible in the HUD:
 
 If your reactor becomes damaged to the point of Overheating, or something else goes wrong with your systems state, you can Reboot your ship.
 During Reboot, a ship's systems are nonfunctional, but they are reset to a fresh state after the reboot is complete.
+
+If an Overheating ship isn't rebooted in time, it doesn't blow up. It is left as an ownerless wreck that anyone can salvage, or board and reboot to claim. See [Wreckage](../03-world/01-resources-and-mining.md#wreckage).
