@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Reactors and Stabilizers | StarMade Guides</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://starmade-community.github.io/StarMade-Guides/pre/ships/reactors/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Reactors and Stabilizers | StarMade Guides"><meta data-rh="true" name="description" content="Every ship needs a power reactor to run its systems. This guide covers how to build and balance your reactor."><meta data-rh="true" property="og:description" content="Every ship needs a power reactor to run its systems. This guide covers how to build and balance your reactor."><link data-rh="true" rel="canonical" href="https://starmade-community.github.io/StarMade-Guides/pre/ships/reactors/"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/ships/reactors/" hreflang="en"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/ships/reactors/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Reactors and Stabilizers","item":"https://starmade-community.github.io/StarMade-Guides/pre/ships/reactors"}]}</script><link rel="stylesheet" href="/StarMade-Guides/pre/assets/css/styles.1828d92d.css">
-<script src="/StarMade-Guides/pre/assets/js/runtime~main.690717cb.js" defer="defer"></script>
-<script src="/StarMade-Guides/pre/assets/js/main.161beea1.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/runtime~main.c184ab5c.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/main.8ccf2e7d.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -35,7 +35,7 @@
 
 
 
-<table><thead><tr><th>Block</th><th>Role</th></tr></thead><tbody><tr><td><strong>Reactor Power</strong></td><td>Generates power. More blocks = more power regen and a higher reactor level.</td></tr><tr><td><strong>Reactor Stabilizer</strong></td><td>Keeps the reactor stable. Below 100% stability the ship takes extra damage.</td></tr><tr><td><strong>Reactor Conduit</strong></td><td>Connects chambers to the reactor (see <a class="" href="/StarMade-Guides/pre/ships/chambers/">Chambers</a>).</td></tr></tbody></table>
+<table><thead><tr><th>Block</th><th>Role</th></tr></thead><tbody><tr><td><strong>Reactor Power</strong></td><td>Generates power. More blocks = more power regen and a higher reactor level.</td></tr><tr><td><strong>Reactor Stabilizer</strong></td><td>Keeps the reactor stable. The lower your stability, the sooner a damaged ship starts losing systems.</td></tr><tr><td><strong>Reactor Conduit</strong></td><td>Connects chambers to the reactor (see <a class="" href="/StarMade-Guides/pre/ships/chambers/">Chambers</a>).</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="building-a-reactor">Building a Reactor<a href="#building-a-reactor" class="hash-link" aria-label="Direct link to Building a Reactor" title="Direct link to Building a Reactor" translate="no">​</a></h2>
 <p>Reactor Power blocks that touch each other form one reactor. Its power regen increases with every block in it.</p>
 <div class="guide-scene" data-scene="{ &quot;height&quot;: 260,
@@ -59,7 +59,7 @@
 <li class="">Stabilizers can go <strong>anywhere on the ship</strong> — distance and direction from the reactor don&#x27;t matter.</li>
 <li class="">Only your <strong>20 largest stabilizer groups</strong> count, so don&#x27;t scatter them as single blocks all over the hull.</li>
 </ul>
-<p>Stability does not reduce your power output, but below 100% your ship takes <strong>extra damage</strong> from beams and explosions (missiles and explosive effects). Cannon hits are not affected.</p>
+<p>Stability does not reduce your power output. Instead, it decides how much damage your ship can take before its systems start failing. As a ship loses blocks, it passes these thresholds of remaining hull HP:</p>
 
 
 
@@ -77,15 +77,8 @@
 
 
 
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Stability</th><th>Damage taken</th></tr></thead><tbody><tr><td>100%</td><td>Normal</td></tr><tr><td>90%</td><td>About 3×</td></tr><tr><td>50%</td><td>About 11×</td></tr><tr><td>0%</td><td>21×</td></tr></tbody></table>
+<table><thead><tr><th>Remaining HP (at 100% stability)</th><th>Effect</th></tr></thead><tbody><tr><td>45%</td><td>Control loss</td></tr><tr><td>40%</td><td>Overheating; power, shields and thrust shut down</td></tr></tbody></table>
+<p>The lower your stability, the higher these thresholds climb. At 0% stability they reach 95%, so a poorly stabilized ship can start overheating after losing only a few blocks.</p>
 <blockquote>
 <p><strong>Tip:</strong> Always aim for 100% stability. You can check it in the ship&#x27;s reactor panel. Losing stabilizers in combat lowers it, so a few spare stabilizers buy you margin.</p>
 </blockquote>

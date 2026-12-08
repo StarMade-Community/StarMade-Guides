@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Logic: Basics | StarMade Guides</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Logic: Basics | StarMade Guides"><meta data-rh="true" name="description" content="StarMade has a fully integrated, Turing-complete logic system. You can build anything from a simple light switch to a fully functional CPU using logic blocks connected to each other."><meta data-rh="true" property="og:description" content="StarMade has a fully integrated, Turing-complete logic system. You can build anything from a simple light switch to a fully functional CPU using logic blocks connected to each other."><link data-rh="true" rel="canonical" href="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/" hreflang="en"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Logic: Basics","item":"https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics"}]}</script><link rel="stylesheet" href="/StarMade-Guides/pre/assets/css/styles.1828d92d.css">
-<script src="/StarMade-Guides/pre/assets/js/runtime~main.690717cb.js" defer="defer"></script>
-<script src="/StarMade-Guides/pre/assets/js/main.161beea1.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/runtime~main.c184ab5c.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/main.8ccf2e7d.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -54,7 +54,7 @@
 
 
 <table><thead><tr><th>Step</th><th>Key</th><th>Action</th></tr></thead><tbody><tr><td>1</td><td><code>C</code></td><td><strong>Select</strong> the block that will <em>send</em> the signal</td></tr><tr><td>2</td><td><code>V</code></td><td><strong>Connect</strong> the selected block to the block that will <em>receive</em> the signal</td></tr></tbody></table>
-<p>A visual indicator (coloured box) appears on connected blocks to show the connection.</p>
+<p>A visual indicator (colored box) appears on connected blocks to show the connection.</p>
 <p>To remove a connection, select the source block with <code>C</code> again and then press <code>V</code> on the connection target while it is already connected.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="example-remote-light-switch">Example: Remote Light Switch<a href="#example-remote-light-switch" class="hash-link" aria-label="Direct link to Example: Remote Light Switch" title="Direct link to Example: Remote Light Switch" translate="no">​</a></h2>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="chain-connections">Chain Connections<a href="#chain-connections" class="hash-link" aria-label="Direct link to Chain Connections" title="Direct link to Chain Connections" translate="no">​</a></h2>
@@ -367,6 +367,56 @@
 <li class=""><strong>Shipyard automation</strong> — logic triggers spawn a design when resources are ready.</li>
 <li class=""><strong>Warp gate networks</strong> — command modules set destination coordinates before activating the gate.</li>
 </ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wireless-transceiver">Wireless Transceiver<a href="#wireless-transceiver" class="hash-link" aria-label="Direct link to Wireless Transceiver" title="Direct link to Wireless Transceiver" translate="no">​</a></h2>
+<p>The <strong>Wireless Transceiver</strong> sends logic signals and Display Module text across the galaxy, with no links needed between the two ends. Press <code>R</code> on it to set:</p>
+<ul>
+<li class=""><strong>Channel name</strong> and <strong>password</strong>. Transceivers with the same channel name and password share a channel.</li>
+<li class=""><strong>Transmit</strong> or <strong>Receive</strong> mode.</li>
+</ul>
+<p>In <strong>Transmit</strong> mode, a logic signal into the transceiver turns the channel on or off. When the channel turns on, the text of a Display Module placed next to the transceiver is sent too.</p>
+<p>In <strong>Receive</strong> mode, the transceiver follows the channel and passes it on to the blocks it is linked to. Received text is written into linked Display Modules.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="waypoint-marker">Waypoint Marker<a href="#waypoint-marker" class="hash-link" aria-label="Direct link to Waypoint Marker" title="Direct link to Waypoint Marker" translate="no">​</a></h2>
+<p>The <strong>Waypoint Marker</strong> marks its position on the navigation HUD while it is active. Switch it on with a logic signal or from its <code>R</code> dialog, where you also set:</p>
+<ul>
+<li class="">The <strong>marker text</strong> (left blank, it shows the structure&#x27;s name).</li>
+<li class="">Who can see it: your <strong>faction</strong>, your <strong>faction and allies</strong>, or <strong>everyone</strong>.</li>
+</ul>
+<p>Permission Modules next to the marker decide who else may edit it. On a structure with no faction, the marker is visible to everyone. While inactive it is purely decorative.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sensors">Sensors<a href="#sensors" class="hash-link" aria-label="Direct link to Sensors" title="Direct link to Sensors" translate="no">​</a></h2>
+<p>A <strong>Sensor</strong> checks the condition of a linked system and sends a signal through a touching Activation Block. Besides reactors, shields, doors, the stealth computer, the jump drive and cargo, it can read:</p>
+<ul>
+<li class=""><strong>Heat Sinks:</strong> how full of heat your ship is, from 0% (cool) to 100% (no heat capacity left).</li>
+<li class=""><strong>Missile Capacity Modules:</strong> your ship&#x27;s missile capacity.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="display-module-variables">Display Module Variables<a href="#display-module-variables" class="hash-link" aria-label="Direct link to Display Module Variables" title="Direct link to Display Module Variables" translate="no">​</a></h2>
+<p>Display Modules can show live ship values with variables in square brackets. Besides the existing variables, these are new:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Variable</th><th>Shows</th></tr></thead><tbody><tr><td><code>[power:category]</code></td><td>Power use of one category, in e/s</td></tr><tr><td><code>[powerPercent:category]</code></td><td>Power use of one category, as a percentage of reactor recharge</td></tr><tr><td><code>[heatCapacity]</code> / <code>[heatCapacityMax]</code></td><td>Current and maximum heat capacity</td></tr><tr><td><code>[repairCapacity]</code> / <code>[repairCapacityMax]</code></td><td>Current and maximum repair paste capacity</td></tr></tbody></table>
+<p>Power categories: <code>thrust</code>, <code>shields</code>, <code>jumpdrive</code>, <code>cannons</code>, <code>beams</code>, <code>missiles</code>, <code>pulse</code>, <code>scanner</code>, <code>stealth</code>, <code>miningbeams</code>, <code>supportbeams</code> and <code>warpgate</code>. The Display Module&#x27;s edit dialog lists every variable.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tips">Tips<a href="#tips" class="hash-link" aria-label="Direct link to Tips" title="Direct link to Tips" translate="no">​</a></h2>
 <ul>
 <li class="">Connections are not affected by distance — a block on one end of your ship can control something on the other end.</li>
@@ -374,6 +424,6 @@
 <li class="">Multiple sources can connect to the same target block.</li>
 <li class="">Connections survive reloads and blueprint saves (if both blocks are included in the blueprint).</li>
 </ul>
-<p>For more complex logic (NOT, AND, OR, DELAY gates), see <a class="" href="/StarMade-Guides/pre/logic/logic-gates/">Logic: Gates</a>.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/StarMade-Community/StarMade-Guides/edit/pre/docs/06-logic/00-logic-basics.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Fleet Tactics</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/StarMade-Guides/pre/logic/logic-gates/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Logic: Gates</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#core-concept-signals" class="table-of-contents__link toc-highlight">Core Concept: Signals</a></li><li><a href="#the-activation-block" class="table-of-contents__link toc-highlight">The Activation Block</a></li><li><a href="#connecting-blocks" class="table-of-contents__link toc-highlight">Connecting Blocks</a></li><li><a href="#example-remote-light-switch" class="table-of-contents__link toc-highlight">Example: Remote Light Switch</a></li><li><a href="#chain-connections" class="table-of-contents__link toc-highlight">Chain Connections</a></li><li><a href="#connecting-to-weapon-computers" class="table-of-contents__link toc-highlight">Connecting to Weapon Computers</a></li><li><a href="#gravity-modules" class="table-of-contents__link toc-highlight">Gravity Modules</a></li><li><a href="#command-modules" class="table-of-contents__link toc-highlight">Command Modules</a><ul><li><a href="#setup" class="table-of-contents__link toc-highlight">Setup</a></li><li><a href="#supported-targets" class="table-of-contents__link toc-highlight">Supported Targets</a></li><li><a href="#use-cases" class="table-of-contents__link toc-highlight">Use Cases</a></li></ul></li><li><a href="#tips" class="table-of-contents__link toc-highlight">Tips</a></li></ul></div></div></div></div></main></div></div></div></div>
+<p>For more complex logic (NOT, AND, OR, DELAY gates), see <a class="" href="/StarMade-Guides/pre/logic/logic-gates/">Logic: Gates</a>.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/StarMade-Community/StarMade-Guides/edit/pre/docs/06-logic/00-logic-basics.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Fleet Tactics</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/StarMade-Guides/pre/logic/logic-gates/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Logic: Gates</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#core-concept-signals" class="table-of-contents__link toc-highlight">Core Concept: Signals</a></li><li><a href="#the-activation-block" class="table-of-contents__link toc-highlight">The Activation Block</a></li><li><a href="#connecting-blocks" class="table-of-contents__link toc-highlight">Connecting Blocks</a></li><li><a href="#example-remote-light-switch" class="table-of-contents__link toc-highlight">Example: Remote Light Switch</a></li><li><a href="#chain-connections" class="table-of-contents__link toc-highlight">Chain Connections</a></li><li><a href="#connecting-to-weapon-computers" class="table-of-contents__link toc-highlight">Connecting to Weapon Computers</a></li><li><a href="#gravity-modules" class="table-of-contents__link toc-highlight">Gravity Modules</a></li><li><a href="#command-modules" class="table-of-contents__link toc-highlight">Command Modules</a><ul><li><a href="#setup" class="table-of-contents__link toc-highlight">Setup</a></li><li><a href="#supported-targets" class="table-of-contents__link toc-highlight">Supported Targets</a></li><li><a href="#use-cases" class="table-of-contents__link toc-highlight">Use Cases</a></li></ul></li><li><a href="#wireless-transceiver" class="table-of-contents__link toc-highlight">Wireless Transceiver</a></li><li><a href="#waypoint-marker" class="table-of-contents__link toc-highlight">Waypoint Marker</a></li><li><a href="#sensors" class="table-of-contents__link toc-highlight">Sensors</a></li><li><a href="#display-module-variables" class="table-of-contents__link toc-highlight">Display Module Variables</a></li><li><a href="#tips" class="table-of-contents__link toc-highlight">Tips</a></li></ul></div></div></div></div></main></div></div></div></div>
 </body>
 </html>
