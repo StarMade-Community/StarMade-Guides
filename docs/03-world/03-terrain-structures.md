@@ -193,8 +193,19 @@ Each `key` must be unique within its step. Your copy doesn't get changes from ga
 | `chance` | Chance per block. The game multiplies it by `spacing × spacing` to get the chance per square, so the copied line uses about 1 in 4 squares. |
 | `biome` | Optional. Only spawn in this biome. |
 | `yOffset` | Optional. Raise (positive) or sink (negative) the structure, e.g. `-3` to bury a foundation. |
+| `since` | Optional. For a structure added to a world that is already in use. See [Adding structures to an existing world](#adding-structures-to-an-existing-world). |
 
 A multi-part structure only generates on the surface, and needs `spacing` of at least 4 × its reach so neighbouring ones can't overlap. Its reach is its **Max radius**, plus the **Skirt** taper if the skirt is on. The planet type refuses to load otherwise, and the error tells you the spacing it needs.
+
+### Adding structures to an existing world
+
+A planet only saves the chunks players have changed. Everything else is rebuilt from the planet file each time it loads, so a structure you add later would also appear in places players have already walked through.
+
+To stop that, give the new feature `since="1"`. It then only spawns where the planet had not been generated before you added it, and never next to anything a player has built or dug. The next time you add structures to the same planet file, use `since="2"`, and so on: always one higher than the highest `since` already in the file.
+
+`since` must be a whole number. It works on multi-part structures, and on single structures that have a `clearRadius`. On anything else the planet type refuses to load.
+
+Add structures this way, but don't change the terrain itself in your copy (the `Variables`, `Palette`, `Noise`, `Shape`, `Caves`, `Biomes`, `Surface` and `Minerals` blocks) once players have built on that planet type. The unchanged chunks would be rebuilt in the new shape and no longer line up with what players built. The server log warns at startup when this has happened.
 
 ## Testing in game
 
@@ -218,6 +229,7 @@ To check or edit the structure itself, add `true` after the name, e.g. `/place_s
 | Problem | Fix |
 | -- | -- |
 | The structure never spawns | The line must be inside `<Step name="SURFACE_SCATTER">`, not directly under `<Features>`. Also check that the file is in `customPlanetConfig/planets/` and that the `type` matches the Workshop name. |
+| A structure with `since` doesn't spawn near a base or in explored areas | That is what `since` does. Look on a part of the planet nobody has visited, or on a new planet. |
 | The game hangs or the planet is full of the structure underground | The line is in the `UNDERGROUND_ORES` step. Move it to `SURFACE_SCATTER`. |
 | `/place_structure` says there's no structure with that name | Run `/place_structure` on its own to list the names. Include the folder, and leave off `.smd3`. |
 | The log says `unknown structure type` | The feature's `type` doesn't match any structure, so it's skipped. Use the name exactly as the Workshop lists it, including the folder, e.g. `type="City/City spawning platform core"`. For a multi-part structure, use its folder name. **Copy planet feature** gets it right for you. |
