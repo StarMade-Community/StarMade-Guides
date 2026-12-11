@@ -24,7 +24,7 @@ Five blocks only make sense in a structure. All of them are in the creative inve
 | **Terrain Placeholder** | Becomes whatever the ground is at that spot: grass on a grassy planet, sand in a desert. Use it for foundations, paths and anything that should blend into the planet. |
 | **Structure Spawn Point** | Isn't placed. Spawns NPCs or creatures there instead. Each spawn point has a **group** (0–31), and you set what each group spawns in the Workshop. |
 | **Loot Box** | A chest that fills itself from a loot table. Each loot box has a group (0–31), and you pick a loot table per group in the Workshop. A group with no table uses the default chest loot. |
-| **Module Joint** | Isn't placed. Marks where pieces of a multi-part structure connect. Each joint has a **connector tag** (0–31). |
+| **Module Joint** | Isn't placed. Marks where pieces of a multi-part structure connect. Each joint has a **connector tag**, a short piece of text like `street` or `stairs_down`. |
 | **Air Placeholder** | Becomes air, clearing any ground or stone there. Empty space in your build is normally left alone, so use it for a few hollow spots, like a cave mouth in a rock pile. To hollow out a whole buried building, turn on **Clear area** instead (see the Structure page). |
 
 To set a spawn point's group or a joint's tag, look at the block in creative mode and press **Activate** (`R` by default). Loot boxes have a **Set Loot Group** button in their inventory panel instead (creative mode only).
@@ -70,11 +70,29 @@ A multi-part structure grows from one **start piece**. Each Module Joint on a pl
 
 ### Placing joints
 
-- Put a Module Joint **on the outer edge of the piece**, facing **outwards**, where another piece should attach.
+- Put a Module Joint **on the outer edge of the piece**, where another piece should attach.
+- **The way the joint faces matters.** It must face straight **out** of the piece, through the doorway or opening it is for. See [Which way joints face](#which-way-joints-face).
+- **Give every opening its own joint.** Nothing can attach to a doorway without one, so a corridor with a joint at only one end is a dead end.
 - When two pieces connect, their two joints end up in the **same block**, facing opposite ways. So the pieces overlap by that one block row at the seam.
 - Joints are never placed in the world. What goes in their block instead is the **Joints** setting: by default the block behind the joint, inside its own piece. So a joint set into a road deck becomes deck, and a joint in a doorway, with air behind it, stays open.
-- Joints should face sideways. Pieces are only ever turned around the vertical axis, never tipped over. An up-facing joint can still connect to a down-facing one, for stacking.
-- Use tags to say what goes where. For example: tag `1` on street ends, so streets connect to streets, and tag `2` on the sides of streets and on house doors, so houses line the streets.
+- Use tags to say what goes where. For example: tag `street` on street ends, so streets connect to streets, and tag `house` on the sides of streets and on house doors, so houses line the streets.
+- A tag can use letters, digits, `.`, `_` and `-`, and capitals don't matter. For a joint that fits several tags, use `*` for any text, `?` for any one character, or `|` for "or": `street|house` fits both.
+
+#### Which way joints face
+
+To connect two pieces, the game turns the new piece until its joint faces the **opposite way** to the joint it is joining. Pieces only turn left and right. They are never tipped over.
+
+| Joint faces | Connects to |
+| -- | -- |
+| **Sideways** | Any other sideways joint. The new piece is turned to line up. |
+| **Up** | Only a joint that faces down. |
+| **Down** | Only a joint that faces up. |
+
+A joint that faces the wrong way puts the next piece in the wrong place. Usually that overlaps the piece it is joining, so the game refuses it and nothing attaches. Otherwise it attaches off to one side of the doorway.
+
+#### Stacking pieces
+
+To put one piece above another, such as a room over a staircase, put a **down-facing** joint on the bottom of the upper piece and an **up-facing** joint with the same tag on the top of the lower one. Pieces joined this way stay exactly where the joint puts them, even with **Follows ground** on.
 
 ### Settings
 
@@ -96,9 +114,17 @@ For each piece:
 | -- | -- |
 | **Use** | Whether the piece can be picked at all. |
 | **Weight** | How often it gets picked compared to other pieces that fit the same joint. A street with weight 10 is picked twice as often as a house with weight 5. |
-| **Terminator** | Only used to close off joints that are left open when growth stops, like a street end or a wall. Terminators are never used to keep growing. |
+| **Max** | The most times the piece can appear in one structure, including as the start piece or as a terminator. Leave it blank for no limit. Good for loot and trap rooms. It's a cap, not a guarantee. |
+| **Terminator** | Only used to close off joints that are left open when growth stops, like a street end or a wall. Terminators are never used to keep growing. Keep them small: see [Rooms and dead ends](#rooms-and-dead-ends). |
 | **Follows ground** | The piece settles onto the terrain under it, stepping up or down by at most **Max step** from the piece it joins. A piece with exactly two joints (a street) becomes a ramp: the end that joins stays put and the far end moves toward the ground, so the street climbs or drops by up to **Max step**. Any other piece (a crossing, a plaza) stays flat and moves as a whole. Turn it on for streets, paths and walls, and leave it off for buildings. A building attached to a street sits at the street's height where they join. |
 | **Joint tags** | The tags this piece's joints use. |
+
+#### Rooms and dead ends
+
+Terminators only get a turn once growth has stopped, and growth often stops because nothing else fits. A large piece won't fit there either, so **a big room marked Terminator rarely appears**.
+
+- **Rooms:** leave **Terminator** off and give them a **Max**, like `1`. A room with only one joint already works as a dead end.
+- **Dead ends:** mark a small piece, like a wall plug or a street end, as the **Terminator**. Leave its **Max** blank, or it runs out and leaves joints open.
 
 #### Slopes and stairs
 
@@ -198,6 +224,10 @@ To check or edit the structure itself, add `true` after the name, e.g. `/place_s
 | Parts of the structure are missing in game | It is bigger than 65 × 33 × 65. Make it smaller, or split it into a multi-part structure. |
 | Nothing spawns at a spawn point | The group has no **Type** set in the Workshop, or you saved the template before setting the block's group. |
 | A multi-part structure is only its start piece | The start piece has no joints, or no piece in use has a joint with the same tag. Check the tag report below the pieces table. |
+| Pieces don't attach to a joint, or attach off to one side | The joint faces the wrong way. It must face straight out of its piece. See [Which way joints face](#which-way-joints-face). |
+| Pieces don't stack above or below each other | The upper piece's joint must face down, the lower piece's must face up, and their tags must match. See [Stacking pieces](#stacking-pieces). |
+| A room never appears | If it's large and marked **Terminator**, turn that off. See [Rooms and dead ends](#rooms-and-dead-ends). Otherwise, check that the pieces it should attach to have a joint at every opening. |
+| Too many of one piece | Set its **Max**. |
 | Streets end in open air | Add a **Terminator** piece (a street end) with the street's tag. |
 | The planet type fails to load after adding a multi-part structure | Raise `spacing` to at least 4 × **Max radius** (plus the **Skirt** taper). The error message gives the number. |
 | Floating or buried structures | Use `yOffset` on the feature, and Terrain Placeholder for foundations. |
