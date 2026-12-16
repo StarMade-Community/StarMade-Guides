@@ -36,7 +36,7 @@ A cargo route sends a fleet around your stations on its own: it flies to each st
 
 - A ![block:Rail Load] (ships take cargo) or ![block:Rail Unload] (ships drop cargo off), linked (`C`/`V`) to ![block:Storage Unit] blocks.
 - A switched-on ![block:Pickup Point] next to each of those rails, so the ships know where to dock.
-- Optional: a [Fleet Station](#fleet-station) to give one set of docking spots its own name.
+- Optional: a [Fleet Stop](#fleet-stop) to give one set of docking spots its own name.
 
 **On each ship of the fleet**
 
@@ -57,7 +57,7 @@ The stations must belong to the fleet's faction. A fleet without a faction uses 
     { "text": "Link each rail to the station's storage (C on the rail, V on the storage). Click a rail to see its links.",
       "blocks": [ { "from": [-4,1,-2], "to": [-2,1,-2], "block": "STORAGE", "controller": [-3,1,0] },
                   { "from": [2,1,-2], "to": [4,1,-2], "block": "STORAGE", "controller": [3,1,0] } ] },
-    { "text": "Optional: a Fleet Station linked to both Pickup Points names this bay; a Display Module linked to it shows who is here and who is coming.",
+    { "text": "Optional: a Fleet Stop linked to both Pickup Points names this bay; a Display Module linked to it shows who is here and who is coming.",
       "blocks": [ { "at": [0,1,-3], "block": "FLEET_STATION" },
                   { "at": [-3,1,1], "block": "PICKUP_POINT", "controller": [0,1,-3] },
                   { "at": [3,1,1], "block": "PICKUP_POINT", "controller": [0,1,-3] },
@@ -83,7 +83,7 @@ So a hauler that should only carry ore gets an ore filter on its own storage, an
 
 1. Open the Fleet Panel (`K`), select the fleet and click **Order**.
 2. Pick **Cargo Route**. The route editor opens.
-3. Click **ADD STOP**, then **STATION** to pick one of your stations or Fleet Stations (or **Another name...** to type one).
+3. Click **ADD STOP**, then **STATION** to pick one of your stations or Fleet Stops (or **Another name...** to type one).
 4. Set the stop's **ACTION** and add leave conditions with **+ CONDITION**.
 5. Repeat for each stop, then **SAVE**. The fleet sets off.
 
@@ -92,7 +92,7 @@ So a hauler that should only carry ore gets an ore filter on its own storage, an
 | Editor control | What it does |
 |----------------|--------------|
 | **ADD STOP** | Adds a stop at the end |
-| **STATION** | Where the stop is: a Fleet Station's name, or a station's name |
+| **STATION** | Where the stop is: a Fleet Stop's name, or a station's name |
 | **ACTION** | **Pass by: don't dock**, **Load: dock beside Rail Load** or **Unload: dock beside Rail Unload** |
 | **+ CONDITION** | Adds a leave condition; the stop ends when **any** of them holds |
 | **MIN WAIT** | The fleet stays at least this long, even once a condition holds |
@@ -114,7 +114,7 @@ Saving a route with no stops ends it.
 | **Cargo empty** | The fleet's cargo is empty |
 | **Station has at least...** | The station's rail storage holds at least that much of an item |
 | **Station has at most...** | The station's rail storage holds at most that much of an item |
-| **Fleet Station signal on** | Logic has switched the stop's Fleet Station on (see [Fleet Station](#fleet-station)) |
+| **Fleet Stop signal on** | Logic has switched the stop's Fleet Stop on (see [Fleet Stop](#fleet-stop)) |
 
 A stop with no conditions ends as soon as the fleet gets there. Give load and unload stops a time limit as well, so a station that runs dry doesn't hold the fleet forever.
 
@@ -135,7 +135,7 @@ Home: signal, 600s
 | `60s` | Leave after 60 seconds |
 | `full` / `empty` | Cargo full / cargo empty |
 | `Iron Ore >= 500`, `Iron Ore <= 0` | The station's rail storage holds at least / at most that many (an item name or block ID) |
-| `signal` | The Fleet Station's signal is on |
+| `signal` | The Fleet Stop's signal is on |
 | `min 30s` | Stay at least 30 seconds |
 | `dock 60s` | Give up docking after 60 seconds |
 | `loop: no` | On its own line: run the route once |
@@ -147,7 +147,7 @@ The route's progress shows in the route editor and on linked displays, for examp
 
 | Status | Fix |
 |--------|-----|
-| `No station of ours is named "..."` | Check the stop's spelling, and that the station or Fleet Station belongs to the fleet's faction |
+| `No station of ours is named "..."` | Check the stop's spelling, and that the station or Fleet Stop belongs to the fleet's faction |
 | `... has no pickup point next to a Rail Load block` | Put a switched-on Pickup Point next to the station's Rail Load (or Rail Unload) |
 | `... has no rail docker` | Give that ship a Rail Docker linked to its storage |
 | `... failed to dock: ...` | The ship couldn't reach the Pickup Point; clear the way or move the bay outward |
@@ -162,11 +162,11 @@ Routes don't stop when nobody is near. While the fleet and the station are unloa
 - The **signal** condition only works while the station is loaded.
 - Unloaded routes, like [unloaded factories](../04-manufacturing/01-factories.md#unloaded-production), only run while a member of the faction (or the owner) has been online recently: 48 hours by default.
 
-## Fleet Station
+## Fleet Stop
 
-![block:Fleet Station] gives a set of docking spots a name, so a route can use one bay of a big station instead of any Pickup Point on it.
+![block:Fleet Stop] gives a set of docking spots a name, so a route can use one bay of a big station instead of any Pickup Point on it.
 
-1. Place a Fleet Station and press `R` on it to name it, for example `Ore Bay`. Names can't contain `:`, `,` or `#`.
+1. Place a Fleet Stop and press `R` on it to name it, for example `Ore Bay`. Names can't contain `:`, `,` or `#`.
 2. Link (`C`/`V`) it to the Pickup Points of that bay.
 3. Use the name as a route stop. A load stop docks at the linked Pickup Points beside a Rail Load, an unload stop at those beside a Rail Unload.
 
@@ -174,11 +174,11 @@ Routes don't stop when nobody is near. While the fleet and the station are unloa
 
 | Link | Effect |
 |------|--------|
-| **Logic into it** (`C` on a logic block, `V` on the station) | On: ends the **signal** condition of fleets waiting here |
+| **Logic into it** (`C` on a logic block, `V` on the Fleet Stop) | On: ends the **signal** condition of fleets waiting here |
 | **Activation Module next to it** | On while a route fleet is in the bay |
 | **Display Module** linked from it | Shows its name, docking points, the fleets here and the fleets inbound |
 
-Two Fleet Stations with the same name are both valid: each fleet goes to the nearest one.
+Two Fleet Stops with the same name are both valid: each fleet goes to the nearest one.
 
 ## Fleet Console
 

@@ -169,7 +169,7 @@ Orders for the console's fleet: Run / Pause Route, Toggle Route, Recall Fleet, M
 
 #### Anything Else That Switches On and Off
 
-Doors, lights, logic blocks, Fleet Stations and other blocks that can be switched on and off take **Set Active** and **Toggle Active**.
+Doors, lights, logic blocks, Fleet Stops and other blocks that can be switched on and off take **Set Active** and **Toggle Active**.
 
 ### Use Cases
 
