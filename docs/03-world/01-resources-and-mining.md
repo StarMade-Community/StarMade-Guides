@@ -17,7 +17,7 @@ Each resource type has a different color and name (e.g. Threns Ore, Varat Shards
 
 ### Asteroids
 
-Asteroid fields appear as clusters of irregular objects in space. Asteroids contain pockets of Ores and Crystal Shards on their surfaces and throughout their interiors, identifiable by color.
+Asteroid fields appear as clusters of irregular objects in space. Asteroids contain pockets of Ores and Crystal Shards on their surfaces and throughout their interiors, identifiable by color. An asteroid's name lists the Ores it carries. See [Asteroids](02-asteroids.md).
 
 ### Nebulae
 
