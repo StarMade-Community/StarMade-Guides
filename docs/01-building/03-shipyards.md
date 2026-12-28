@@ -39,6 +39,7 @@ Whole fleets can be sent to a shipyard to be repaired one ship at a time, withou
 
 The Shipyard Computer can be used to deconstruct a docked ship and save it to a design, or simply deconstruct it without saving any design. This can be used to rapidly disassemble unused AI fleets or drones.
 
+<!-- if guilds -->
 ## Guild Work
 
 The Shipyard Computer's order menu has a **Guilds** section:
@@ -48,3 +49,4 @@ The Shipyard Computer's order menu has a **Guilds** section:
 - **Build Work Order** builds the ships of a Shipwrights work order from the yard's storage.
 
 See [Guild Contracts](../08-guilds/01-contracts.md#design).
+<!-- endif -->

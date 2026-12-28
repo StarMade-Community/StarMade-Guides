@@ -87,7 +87,9 @@ Ambushes happen when you fly into a sector nobody has visited before, and only i
 
 Tick **Route safety** under **DISPLAY** in the galaxy map's legend to tint every system by how dangerous it is, in place of the faction colors: green for safe, yellow for unclaimed and red for lawless, with recently raided systems shifted further toward red. Systems you haven't looked at yet stay clear, except raided ones. Hover a claimed system to see its route safety in the system information.
 
+<!-- if guilds -->
 Guild contracts into risky space pay extra. See [Danger Pay](../08-guilds/01-contracts.md#danger-pay).
+<!-- endif -->
 
 ## Practical Tips
 

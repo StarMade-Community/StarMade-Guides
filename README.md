@@ -32,5 +32,6 @@ Other guide-only syntax, supported both in game and on the website:
   Text of the caption.
   ///
   ```
+- **Switched-off features:** text between `<!-- if guilds -->` and `<!-- endif -->`, each on its own line, is hidden while that feature is off. In game this follows the server setting; the website uses the `off` list in `docusaurus.config.js`.
 
 Image paths are relative to the guide's own folder, e.g. `../assets/map.png`. Keep `.md` files out of `docs/assets/`: any folder with a `.md` file in it shows up as a section in the in-game guides.

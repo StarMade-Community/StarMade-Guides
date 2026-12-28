@@ -1,6 +1,6 @@
 # Basic Controls
 
-All key bindings can be remapped in the game settings. The defaults listed here are the standard layout. Panel keys (inventory, map, catalog and so on) are listed in [HUD & Interface](01-hud-and-interface.md#panels-menus).
+All key bindings can be remapped in the game settings. The defaults listed here are the standard layout. Panel keys (inventory, map, catalog and so on) are listed in [HUD & Interface](01-hud-and-interface.md#panels--menus).
 
 ## General
 

@@ -206,7 +206,9 @@ Each stencil has:
 
 Shapes that touch merge into one design. **Copy** a stencil by clicking it, then click to paste it (`Page Up`/`Page Down` turns it, `Shift` mirrors it). Copied stencils can be saved by name and loaded later. Painting can be undone and follows your symmetry planes, and it works on slabs, wedges and other shapes too.
 
+<!-- if guilds -->
 Some guild decals are locked until you buy them from their guild.
+<!-- endif -->
 
 ### Build Helpers
 

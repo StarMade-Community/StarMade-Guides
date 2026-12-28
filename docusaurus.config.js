@@ -2,6 +2,9 @@
 const version = process.env.SITE_VERSION || 'release';
 const site = 'https://starmade-community.github.io';
 const root = '/StarMade-Guides/';
+// Features the game ships switched off: their marked text and folders are left out. Empty the list to show them again.
+const off = ['guilds'];
+const featureFolders = { guilds: '08-guilds/**' };
 
 module.exports = {
 	title: 'StarMade Guides',
@@ -21,7 +24,7 @@ module.exports = {
 		docs: {
 			routeBasePath: '/',
 			// docs/assets/ is images and the scene viewer's data, not pages
-			exclude: ['assets/**', '**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**'],
+			exclude: ['assets/**', '**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**', ...off.flatMap(f => featureFolders[f] ?? [])],
 			// Section labels from folder names ("05-ai-and-fleets" -> "AI & Fleets"), so docs/ needs no _category_ files
 			sidebarItemsGenerator: async ({ defaultSidebarItemsGenerator, ...args }) => {
 				const words = { ai: 'AI', and: '&' };
@@ -32,7 +35,7 @@ module.exports = {
 				});
 				return label(await defaultSidebarItemsGenerator(args));
 			},
-			beforeDefaultRemarkPlugins: [require('./src/plugins/guide-fences')],
+			beforeDefaultRemarkPlugins: [[require('./src/plugins/feature-blocks'), { off }], require('./src/plugins/guide-fences')],
 			editUrl: `https://github.com/StarMade-Community/StarMade-Guides/edit/${version === 'pre' ? 'pre' : 'main'}/`,
 		},
 		blog: false,

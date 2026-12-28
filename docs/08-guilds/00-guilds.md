@@ -143,7 +143,7 @@ To climb back up from Hostile, earn standing from that guild's rivals and friend
 
 | Setting | Default | Effect |
 |---------|---------|--------|
-| `GUILDS_ENABLED` | on | Guilds keep standing and react to players |
+| `NPC_GUILDS_ENABLED` | off | Guilds keep standing and react to players |
 | `GUILD_CREDIT_MULTIPLIER` | 1.0 | Scales every credit reward and package size. Raise it on servers with large ships |
 | `GUILD_MAX_ACTIVE_CONTRACTS` | 3 | Contracts a player can hold at once |
 | `GUILD_SCAN_REPEAT_DAYS` | 3 | Days before scanning the same system counts for standing again |
