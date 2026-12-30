@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Logic: Basics | StarMade Guides</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Logic: Basics | StarMade Guides"><meta data-rh="true" name="description" content="StarMade has a fully integrated, Turing-complete logic system. You can build anything from a simple light switch to a fully functional CPU using logic blocks connected to each other."><meta data-rh="true" property="og:description" content="StarMade has a fully integrated, Turing-complete logic system. You can build anything from a simple light switch to a fully functional CPU using logic blocks connected to each other."><link data-rh="true" rel="canonical" href="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/" hreflang="en"><link data-rh="true" rel="alternate" href="https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Logic: Basics","item":"https://starmade-community.github.io/StarMade-Guides/pre/logic/logic-basics"}]}</script><link rel="stylesheet" href="/StarMade-Guides/pre/assets/css/styles.1828d92d.css">
-<script src="/StarMade-Guides/pre/assets/js/runtime~main.1ff96991.js" defer="defer"></script>
+<script src="/StarMade-Guides/pre/assets/js/runtime~main.a6729b4b.js" defer="defer"></script>
 <script src="/StarMade-Guides/pre/assets/js/main.66458360.js" defer="defer"></script>
 </head>
 <body>
@@ -56,6 +56,41 @@
 <table><thead><tr><th>Step</th><th>Key</th><th>Action</th></tr></thead><tbody><tr><td>1</td><td><code>C</code></td><td><strong>Select</strong> the block that will <em>send</em> the signal</td></tr><tr><td>2</td><td><code>V</code></td><td><strong>Connect</strong> the selected block to the block that will <em>receive</em> the signal</td></tr></tbody></table>
 <p>A visual indicator (colored box) appears on connected blocks to show the connection.</p>
 <p>To remove a connection, select the source block with <code>C</code> again and then press <code>V</code> on the connection target while it is already connected.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="linking-many-blocks-at-once">Linking Many Blocks at Once<a href="#linking-many-blocks-at-once" class="hash-link" aria-label="Direct link to Linking Many Blocks at Once" title="Direct link to Linking Many Blocks at Once" translate="no">​</a></h3>
+<p>In <strong>advanced build mode</strong> (hold <code>Left Ctrl</code>, or <code>-</code> on a Mac), a brush bigger than one block makes <code>C</code> and <code>V</code> work on every logic block in the brush&#x27;s box. An outline shows which blocks will be taken.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Selected with <code>C</code></th><th>Pointed at with <code>V</code></th><th>Result</th></tr></thead><tbody><tr><td>One block</td><td>A box</td><td>The block is linked to everything in the box</td></tr><tr><td>A box</td><td>One block</td><td>Everything in the box is linked to that block</td></tr><tr><td>A box</td><td>A box of the same size</td><td>Linked one to one</td></tr></tbody></table>
+<p>One-to-one links follow what you see: top left goes to top left, and the farthest block at the bottom right goes to the farthest block at the bottom right.</p>
+<ul>
+<li class=""><strong>Link everything to everything:</strong> with a box selected, point at another box and press <code>Shift</code> + <code>V</code>. The sizes don&#x27;t have to match.</li>
+<li class=""><strong>Link the other way round:</strong> hold the advanced build mode key and press <code>X</code> (<strong>Jump to module</strong>) to make the blocks you point at control the selected ones. This is a quick way to give one block several sources.</li>
+<li class=""><strong>Remove links:</strong> repeat the same step. If all of the links already exist, they are removed.</li>
+</ul>
+<p>One key press can make at most 4096 links.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="example-remote-light-switch">Example: Remote Light Switch<a href="#example-remote-light-switch" class="hash-link" aria-label="Direct link to Example: Remote Light Switch" title="Direct link to Example: Remote Light Switch" translate="no">​</a></h2>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="chain-connections">Chain Connections<a href="#chain-connections" class="hash-link" aria-label="Direct link to Chain Connections" title="Direct link to Chain Connections" translate="no">​</a></h2>
 <p>You can create chains — activation block A → activation block B → light. When A is toggled, B receives the signal and passes it to the light.</p>
@@ -375,6 +410,137 @@
 </ul>
 <p>In <strong>Transmit</strong> mode, a logic signal into the transceiver turns the channel on or off. When the channel turns on, the text of a Display Module placed next to the transceiver is sent too.</p>
 <p>In <strong>Receive</strong> mode, the transceiver follows the channel and passes it on to the blocks it is linked to. Received text is written into linked Display Modules.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="logic-array-controller">Logic Array Controller<a href="#logic-array-controller" class="hash-link" aria-label="Direct link to Logic Array Controller" title="Direct link to Logic Array Controller" translate="no">​</a></h2>
+<p>The <strong>Logic Array Controller</strong> copies the ON/OFF pattern of a whole group of logic blocks to another group of the same size, on the same structure or on another one.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="choosing-the-blocks">Choosing the Blocks<a href="#choosing-the-blocks" class="hash-link" aria-label="Direct link to Choosing the Blocks" title="Direct link to Choosing the Blocks" translate="no">​</a></h3>
+<ol>
+<li class="">In build mode, press <code>R</code> on the controller and choose <strong>Select Blocks</strong>.</li>
+<li class="">Click two opposite corners of the box. It can be up to <strong>16 blocks</strong> along each side.</li>
+<li class="">Click the corner that counts as the first block.</li>
+<li class="">If asked, click the way the first row runs, and then the way to the next row.</li>
+</ol>
+<p>The order matters: the first block of one box is copied to the first block of the other, and so on along the rows.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sending-a-pattern">Sending a Pattern<a href="#sending-a-pattern" class="hash-link" aria-label="Direct link to Sending a Pattern" title="Direct link to Sending a Pattern" translate="no">​</a></h3>
+<p>Every sender and receiver needs its own controller with its own box.</p>
+<ul>
+<li class=""><strong>Same structure:</strong> select the sending controller with <code>C</code> and press <code>V</code> on the receiving one.</li>
+<li class=""><strong>Another structure:</strong> select the sending controller with <code>C</code>, press <code>V</code> on a <strong>Logic Beam</strong>, and aim the beam at the receiving controller.</li>
+</ul>
+<p>Then send an ON signal into the sending controller, for example from a button. Each signal copies the pattern once; later changes are not sent until the next signal.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="good-to-know">Good to Know<a href="#good-to-know" class="hash-link" aria-label="Direct link to Good to Know" title="Direct link to Good to Know" translate="no">​</a></h3>
+<ul>
+<li class="">Both boxes must have the same width, height and depth, counted in the order you picked.</li>
+<li class="">Only logic blocks are affected. Empty spaces and other blocks in the box are skipped.</li>
+<li class="">A receiver does not pass the pattern on by itself. Send a signal into it to copy its pattern further.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="example-copying-switches-to-another-ship">Example: Copying Switches to Another Ship<a href="#example-copying-switches-to-another-ship" class="hash-link" aria-label="Direct link to Example: Copying Switches to Another Ship" title="Direct link to Example: Copying Switches to Another Ship" translate="no">​</a></h3>
+<ol>
+<li class="">Place a row of eight Activation Blocks on each ship, with a Logic Array Controller near each row.</li>
+<li class="">Press <code>R</code> on each controller and select its row, starting from the same end.</li>
+<li class="">On the sending ship, link a button to the controller, and the controller to a Logic Beam.</li>
+<li class="">Aim the beam at the other ship&#x27;s controller, set your switches and press the button. The other row now matches yours.</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="logic-sequencer">Logic Sequencer<a href="#logic-sequencer" class="hash-link" aria-label="Direct link to Logic Sequencer" title="Direct link to Logic Sequencer" translate="no">​</a></h2>
+<p>The <strong>Logic Sequencer</strong> runs a program you build out of logic blocks. The program is a box of flip-flops, Activation Blocks or other logic blocks, and <strong>each row is one step</strong>. The sequencer only steps through it: your own gates still make the decisions, and your flip-flops still hold the memory.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="setting-it-up">Setting It Up<a href="#setting-it-up" class="hash-link" aria-label="Direct link to Setting It Up" title="Direct link to Setting It Up" translate="no">​</a></h3>
+<ol>
+<li class="">Build the program: one row for each step, all rows the same length. A row can be up to 16 blocks long, and a program up to 256 steps (16 layers of 16 rows).</li>
+<li class="">In build mode, press <code>R</code> on the sequencer and choose <strong>Select Program</strong>. Pick the box as you would for a Logic Array Controller. The first row you pick is step 1.</li>
+<li class="">Place a <strong>Logic Array Controller</strong> and select a <strong>single row</strong> of the same length as its box. This is the output row.</li>
+<li class="">Link the sequencer to that controller with <code>C</code> and <code>V</code>, and wire each block of the output row to whatever it should control.</li>
+</ol>
+<p>Each ON signal into the sequencer goes on one step and copies that step&#x27;s row to the output row. After the last step it starts over. For a program that runs by itself, send it signals from a clock.</p>
+<p>While you look at the sequencer in build mode, a white frame shows the row it is at. The <code>R</code> dialog shows the step number.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="jumping-to-a-step">Jumping to a Step<a href="#jumping-to-a-step" class="hash-link" aria-label="Direct link to Jumping to a Step" title="Direct link to Jumping to a Step" translate="no">​</a></h3>
+<p>Press <code>R</code> and choose <strong>Select Jump Input</strong> to pick a row of logic blocks that decides the next step. The sequencer reads them as a binary number when it gets a signal: the first block counts 1, the next 2, then 4, 8 and so on.</p>
+<ul>
+<li class=""><strong>All off:</strong> go on to the next step.</li>
+<li class=""><strong>Any other number:</strong> go to that step. 1 starts the program over, and 5 (the first and third block on) goes to step 5.</li>
+</ul>
+<p>Drive the jump input from your own gates to make decisions, such as repeating a step until a sensor turns on. While the number stays the same, every signal goes to that same step.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="good-to-know-1">Good to Know<a href="#good-to-know-1" class="hash-link" aria-label="Direct link to Good to Know" title="Direct link to Good to Know" translate="no">​</a></h3>
+<ul>
+<li class="">Change the blocks of the program at any time, even with another Logic Array Controller. The sequencer reads a row when it gets to it.</li>
+<li class="">Picking a new program or jump input starts the program over from the first step.</li>
+<li class="">The sequencer can also be linked to a Logic Beam, to send its steps to a controller on another structure.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="example-an-airlock-cycle">Example: An Airlock Cycle<a href="#example-an-airlock-cycle" class="hash-link" aria-label="Direct link to Example: An Airlock Cycle" title="Direct link to Example: An Airlock Cycle" translate="no">​</a></h3>
+<ol>
+<li class="">Build four rows of three Activation Blocks. The columns stand for the inner door, the outer door and a warning light. An ON signal closes a door, and OFF opens it.</li>
+<li class="">Set the rows like this:</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Step</th><th>Inner door</th><th>Outer door</th><th>Light</th></tr></thead><tbody><tr><td>1: inside</td><td>OFF (open)</td><td>ON (closed)</td><td>OFF</td></tr><tr><td>2: sealed</td><td>ON (closed)</td><td>ON (closed)</td><td>ON</td></tr><tr><td>3: outside</td><td>ON (closed)</td><td>OFF (open)</td><td>ON</td></tr><tr><td>4: sealed</td><td>ON (closed)</td><td>ON (closed)</td><td>ON</td></tr></tbody></table>
+<ol start="3">
+<li class="">Select the rows as the program of a sequencer, and link the sequencer to a controller whose box is a row of three Activation Blocks.</li>
+<li class="">Link those three blocks to the inner door, the outer door and the light.</li>
+<li class="">Link a button to the sequencer. Each press goes on to the next part of the cycle.</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="logic-number-link">Logic Number Link<a href="#logic-number-link" class="hash-link" aria-label="Direct link to Logic Number Link" title="Direct link to Logic Number Link" translate="no">​</a></h2>
+<p>The <strong>Logic Number Link</strong> turns a row of logic blocks into a number for your displays, or a number from your displays into a row of logic blocks. It works with the same variables as the <code>[set:name=value]</code> and <code>[var:name]</code> tags on displays.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="setting-it-up-1">Setting It Up<a href="#setting-it-up-1" class="hash-link" aria-label="Direct link to Setting It Up" title="Direct link to Setting It Up" translate="no">​</a></h3>
+<ol>
+<li class="">Press <code>R</code> on the block while in build mode and type the <strong>variable name</strong>. Use only letters, numbers and <code>_</code>, and don&#x27;t start with a number.</li>
+<li class="">Choose a direction:
+<ul>
+<li class=""><strong>Blocks to Variable:</strong> each ON signal stores the number of the blocks in the variable.</li>
+<li class=""><strong>Variable to Blocks:</strong> each ON signal switches the blocks to the number in the variable.</li>
+</ul>
+</li>
+<li class="">Choose <strong>Select Blocks</strong> and pick up to 32 logic blocks as you would for a Logic Array Controller.</li>
+</ol>
+<p>To change the name or direction later, press <code>R</code> again and choose <strong>Save</strong>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-the-blocks-count">How the Blocks Count<a href="#how-the-blocks-count" class="hash-link" aria-label="Direct link to How the Blocks Count" title="Direct link to How the Blocks Count" translate="no">​</a></h3>
+<p>The blocks are a binary number, as in the jump input of a Logic Sequencer: the first block counts 1, the next 2, then 4, 8 and so on. Four blocks count up to 15, and eight up to 255.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="good-to-know-2">Good to Know<a href="#good-to-know-2" class="hash-link" aria-label="Direct link to Good to Know" title="Direct link to Good to Know" translate="no">​</a></h3>
+<ul>
+<li class="">It only does something when it gets an ON signal. For a number that keeps up by itself, send it signals from a clock.</li>
+<li class="">Displays that show the variable with <code>[var:name]</code> or use it in math, such as <code>[=name*2]</code>, change by themselves.</li>
+<li class=""><strong>Variable to Blocks</strong> can also read ship stats that displays use in math, such as <code>speed</code>. A variable with the same name comes first.</li>
+<li class="">Fractions are rounded down. If the number is negative or too big for the blocks, they stay as they are and a message shows over the block.</li>
+<li class="">The blocks are read as they are when the signal arrives. If the same signal also changes them, put a Delay block in front of the number link.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="example-a-counter-that-jumps">Example: A Counter That Jumps<a href="#example-a-counter-that-jumps" class="hash-link" aria-label="Direct link to Example: A Counter That Jumps" title="Direct link to Example: A Counter That Jumps" translate="no">​</a></h3>
+<ol>
+<li class="">Put the text <code>[set:count=[=count+1]]</code> on a display, place an Activation Block touching it, and link that block to a second display. Each ON signal into the Activation Block now adds 1 to <code>count</code>.</li>
+<li class="">Set a number link to <code>count</code>, <strong>Variable to Blocks</strong>, with a row of four flip-flops.</li>
+<li class="">Pick the same four flip-flops as the jump input of a Logic Sequencer.</li>
+<li class="">Send the signal to the Activation Block first, then through a Delay block to the number link, and through a second Delay block to the sequencer. The sequencer now goes to the step the display counted to.</li>
+</ol>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="waypoint-marker">Waypoint Marker<a href="#waypoint-marker" class="hash-link" aria-label="Direct link to Waypoint Marker" title="Direct link to Waypoint Marker" translate="no">​</a></h2>
 <p>The <strong>Waypoint Marker</strong> marks its position on the navigation HUD while it is active. Switch it on with a logic signal or from its <code>R</code> dialog, where you also set:</p>
 <ul>
@@ -424,6 +590,6 @@
 <li class="">Multiple sources can connect to the same target block.</li>
 <li class="">Connections survive reloads and blueprint saves (if both blocks are included in the blueprint).</li>
 </ul>
-<p>For more complex logic (NOT, AND, OR, DELAY gates), see <a class="" href="/StarMade-Guides/pre/logic/logic-gates/">Logic: Gates</a>.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/StarMade-Community/StarMade-Guides/edit/pre/docs/06-logic/00-logic-basics.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Fleet Tactics</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/StarMade-Guides/pre/logic/logic-gates/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Logic: Gates</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#core-concept-signals" class="table-of-contents__link toc-highlight">Core Concept: Signals</a></li><li><a href="#the-activation-block" class="table-of-contents__link toc-highlight">The Activation Block</a></li><li><a href="#connecting-blocks" class="table-of-contents__link toc-highlight">Connecting Blocks</a></li><li><a href="#example-remote-light-switch" class="table-of-contents__link toc-highlight">Example: Remote Light Switch</a></li><li><a href="#chain-connections" class="table-of-contents__link toc-highlight">Chain Connections</a></li><li><a href="#connecting-to-weapon-computers" class="table-of-contents__link toc-highlight">Connecting to Weapon Computers</a></li><li><a href="#gravity-modules" class="table-of-contents__link toc-highlight">Gravity Modules</a></li><li><a href="#command-modules" class="table-of-contents__link toc-highlight">Command Modules</a><ul><li><a href="#setup" class="table-of-contents__link toc-highlight">Setup</a></li><li><a href="#supported-targets" class="table-of-contents__link toc-highlight">Supported Targets</a></li><li><a href="#use-cases" class="table-of-contents__link toc-highlight">Use Cases</a></li></ul></li><li><a href="#wireless-transceiver" class="table-of-contents__link toc-highlight">Wireless Transceiver</a></li><li><a href="#waypoint-marker" class="table-of-contents__link toc-highlight">Waypoint Marker</a></li><li><a href="#sensors" class="table-of-contents__link toc-highlight">Sensors</a></li><li><a href="#display-module-variables" class="table-of-contents__link toc-highlight">Display Module Variables</a></li><li><a href="#tips" class="table-of-contents__link toc-highlight">Tips</a></li></ul></div></div></div></div></main></div></div></div></div>
+<p>For more complex logic (NOT, AND, OR, DELAY gates), see <a class="" href="/StarMade-Guides/pre/logic/logic-gates/">Logic: Gates</a>.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/StarMade-Community/StarMade-Guides/edit/pre/docs/06-logic/00-logic-basics.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/StarMade-Guides/pre/ai-and-fleets/fleet-tactics/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Fleet Tactics</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/StarMade-Guides/pre/logic/logic-gates/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Logic: Gates</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#core-concept-signals" class="table-of-contents__link toc-highlight">Core Concept: Signals</a></li><li><a href="#the-activation-block" class="table-of-contents__link toc-highlight">The Activation Block</a></li><li><a href="#connecting-blocks" class="table-of-contents__link toc-highlight">Connecting Blocks</a><ul><li><a href="#linking-many-blocks-at-once" class="table-of-contents__link toc-highlight">Linking Many Blocks at Once</a></li></ul></li><li><a href="#example-remote-light-switch" class="table-of-contents__link toc-highlight">Example: Remote Light Switch</a></li><li><a href="#chain-connections" class="table-of-contents__link toc-highlight">Chain Connections</a></li><li><a href="#connecting-to-weapon-computers" class="table-of-contents__link toc-highlight">Connecting to Weapon Computers</a></li><li><a href="#gravity-modules" class="table-of-contents__link toc-highlight">Gravity Modules</a></li><li><a href="#command-modules" class="table-of-contents__link toc-highlight">Command Modules</a><ul><li><a href="#setup" class="table-of-contents__link toc-highlight">Setup</a></li><li><a href="#supported-targets" class="table-of-contents__link toc-highlight">Supported Targets</a></li><li><a href="#use-cases" class="table-of-contents__link toc-highlight">Use Cases</a></li></ul></li><li><a href="#wireless-transceiver" class="table-of-contents__link toc-highlight">Wireless Transceiver</a></li><li><a href="#logic-array-controller" class="table-of-contents__link toc-highlight">Logic Array Controller</a><ul><li><a href="#choosing-the-blocks" class="table-of-contents__link toc-highlight">Choosing the Blocks</a></li><li><a href="#sending-a-pattern" class="table-of-contents__link toc-highlight">Sending a Pattern</a></li><li><a href="#good-to-know" class="table-of-contents__link toc-highlight">Good to Know</a></li><li><a href="#example-copying-switches-to-another-ship" class="table-of-contents__link toc-highlight">Example: Copying Switches to Another Ship</a></li></ul></li><li><a href="#logic-sequencer" class="table-of-contents__link toc-highlight">Logic Sequencer</a><ul><li><a href="#setting-it-up" class="table-of-contents__link toc-highlight">Setting It Up</a></li><li><a href="#jumping-to-a-step" class="table-of-contents__link toc-highlight">Jumping to a Step</a></li><li><a href="#good-to-know-1" class="table-of-contents__link toc-highlight">Good to Know</a></li><li><a href="#example-an-airlock-cycle" class="table-of-contents__link toc-highlight">Example: An Airlock Cycle</a></li></ul></li><li><a href="#logic-number-link" class="table-of-contents__link toc-highlight">Logic Number Link</a><ul><li><a href="#setting-it-up-1" class="table-of-contents__link toc-highlight">Setting It Up</a></li><li><a href="#how-the-blocks-count" class="table-of-contents__link toc-highlight">How the Blocks Count</a></li><li><a href="#good-to-know-2" class="table-of-contents__link toc-highlight">Good to Know</a></li><li><a href="#example-a-counter-that-jumps" class="table-of-contents__link toc-highlight">Example: A Counter That Jumps</a></li></ul></li><li><a href="#waypoint-marker" class="table-of-contents__link toc-highlight">Waypoint Marker</a></li><li><a href="#sensors" class="table-of-contents__link toc-highlight">Sensors</a></li><li><a href="#display-module-variables" class="table-of-contents__link toc-highlight">Display Module Variables</a></li><li><a href="#tips" class="table-of-contents__link toc-highlight">Tips</a></li></ul></div></div></div></div></main></div></div></div></div>
 </body>
 </html>
