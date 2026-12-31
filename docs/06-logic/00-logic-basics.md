@@ -181,7 +181,7 @@ Link to a Thruster Module or Repulsor:
 | Set Hover Drag | How hard repulsors slow the craft as it speeds up over a surface |
 | Set Hover Slope Follow | Bank with the ground, or stay level |
 
-#### Cargo Fleet Console
+#### Fleet Console
 
 Orders for the console's fleet: Run / Pause Route, Toggle Route, Recall Fleet, Move Fleet To Sector, Attack Sector, Defend This Sector and Idle Fleet. See [Cargo Routes](../05-ai-and-fleets/02-cargo-routes.md#command-module-orders).
 

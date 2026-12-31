@@ -32,18 +32,19 @@ A cargo route sends a fleet around your stations on its own: it flies to each st
 
 ## Which Block Do I Need?
 
-Neither of the two cargo route blocks is required: a route can use a station's own name as a stop, and you can edit it from the Fleet Panel. They add control on top of that.
+Neither of these blocks is required: a route can use a station's own name as a stop, and you can give orders and edit routes from the Fleet Panel. They add control on top of that.
 
 | I want to... | Use |
 |--------------|-----|
 | Send fleets to one particular bay of a station | [Cargo Stop](#cargo-stop) |
 | Have logic tell waiting fleets when to leave | [Cargo Stop](#cargo-stop) |
 | See which fleets are at a bay or on their way | [Cargo Stop](#cargo-stop) with a Display Module |
-| Edit, run or pause a fleet's route from a block | [Cargo Fleet Console](#cargo-fleet-console) |
-| See a fleet's ships and route status | [Cargo Fleet Console](#cargo-fleet-console) with a Display Module |
-| Recall, move or attack with a fleet from logic | [Cargo Fleet Console](#cargo-fleet-console) with a Command Module |
+| Give a fleet orders, or edit its route, from a block | [Fleet Console](#fleet-console) |
+| Run or pause a fleet's route from logic | [Fleet Console](#fleet-console) |
+| See a fleet's ships and route status | [Fleet Console](#fleet-console) with a Display Module |
+| Recall, move or attack with a fleet from logic | [Fleet Console](#fleet-console) with a Command Module |
 
-In short, a Cargo Stop belongs to a **place**, and a Cargo Fleet Console belongs to a **fleet**.
+In short, a Cargo Stop belongs to a **place**, and a Fleet Console belongs to a **fleet**.
 
 ## What You Need
 
@@ -102,7 +103,7 @@ So a hauler that should only carry ore gets an ore filter on its own storage, an
 4. Set the stop's **ACTION** and add leave conditions with **+ CONDITION**.
 5. Repeat for each stop, then **SAVE**. The fleet sets off.
 
-![block:Cargo Fleet Console] blocks open the same editor (see [Cargo Fleet Console](#cargo-fleet-console)).
+A ![block:Fleet Console] opens the same order list for its fleet (see [Fleet Console](#fleet-console)).
 
 | Editor control | What it does |
 |----------------|--------------|
@@ -168,7 +169,7 @@ The route's progress shows in the route editor and on linked displays, for examp
 | `... failed to dock: ...` | The ship couldn't reach the Pickup Point; clear the way or move the bay outward |
 | `Waiting for shipyard repairs` | The fleet is at a shipyard (see [Shipyard Repairs](03-shipyard-repairs.md)); the route picks up again afterwards |
 
-Any other fleet order (Move, Attack, Idle...) pauses the route. Run it again from a Cargo Fleet Console, a Command Module or by saving it again.
+Any other fleet order (Move, Attack, Idle...) pauses the route. Run it again from a Fleet Console, a Command Module or by saving it again.
 
 ## Unloaded Routes
 
@@ -198,19 +199,20 @@ One bay can do both jobs: a load stop docks at the linked Pickup Points beside a
 
 Two Cargo Stops with the same name are both valid: each fleet goes to the nearest one.
 
-## Cargo Fleet Console
+## Fleet Console
 
-![block:Cargo Fleet Console] runs one fleet's cargo route from any ship or station. It edits the same route as the Fleet Panel's **Cargo Route** order.
+![block:Fleet Console] commands one fleet from any ship or station: you give it orders by hand, and logic can too.
 
-- `R` on it picks its fleet the first time, then opens that fleet's route editor. The editor gets a **CONSOLE FLEET** button to switch the console to another fleet.
+- `R` on it picks its fleet the first time. After that it opens the same **Order** list as the Fleet Panel, with every order for that fleet, including **Cargo Route**.
+- **Change Fleet**, at the top of that list, gives the console another fleet.
 - Link a ![block:Display Module] from it to show the fleet's name, ship count (nearby and docked) and route status.
 
 ```scene
 { "height": 280,
   "blocks": [ { "from": [-3,0,-2], "to": [3,0,2], "block": "GREY_HULL" } ],
   "steps": [
-    { "text": "A Cargo Fleet Console with a Display Module linked to it shows the fleet and its route.",
-      "blocks": [ { "at": [0,1,0], "block": "FLEET_CARGO_CONSOLE" },
+    { "text": "A Fleet Console with a Display Module linked to it shows the fleet and its route.",
+      "blocks": [ { "at": [0,1,0], "block": "FLEET_CONSOLE" },
                   { "at": [0,2,0], "block": "DISPLAY_MODULE", "controller": [0,1,0] } ] },
     { "text": "A Button linked into the console runs the route while on and pauses it while off.",
       "blocks": [ { "at": [-2,1,0], "block": "BUTTON", "controller": [0,1,0] } ] },
@@ -218,7 +220,7 @@ Two Cargo Stops with the same name are both valid: each fleet goes to the neares
       "blocks": [ { "at": [1,1,0], "block": "ACTIVATION_MODULE" } ] },
     { "text": "A Command Module linked to the console gives the fleet orders (below).",
       "blocks": [ { "at": [2,1,1], "block": "COMMAND_MODULE" },
-                  { "at": [0,1,0], "block": "FLEET_CARGO_CONSOLE", "controller": [2,1,1] } ] } ] }
+                  { "at": [0,1,0], "block": "FLEET_CONSOLE", "controller": [2,1,1] } ] } ] }
 ```
 
 | Link | Effect |
@@ -230,7 +232,7 @@ Two Cargo Stops with the same name are both valid: each fleet goes to the neares
 
 ### Command Module Orders
 
-Link a [Command Module](../06-logic/00-logic-basics.md#command-modules) to a Cargo Fleet Console to give its fleet orders from logic:
+Link a [Command Module](../06-logic/00-logic-basics.md#command-modules) to a Fleet Console to give its fleet orders from logic:
 
 | Command | Effect |
 |---------|--------|
