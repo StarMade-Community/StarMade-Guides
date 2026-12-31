@@ -115,7 +115,7 @@ The **Targeting: combined / separate** button switches it. When **combined targe
 | **Shipyard Repair**: rebuild the fleet's ships at one of your shipyards | [Shipyard Repairs](03-shipyard-repairs.md) |
 | **Tactic: ...** and the map's fleet wheel: hold, encircle, escort, escape... | [Fleet Tactics](04-fleet-tactics.md) |
 
-A [Fleet Console](02-cargo-routes.md#fleet-console) block shows a fleet's status on a display and takes orders from logic.
+A [Cargo Fleet Console](02-cargo-routes.md#cargo-fleet-console) block runs a fleet's cargo route, shows its status on a display and passes on orders from logic.
 
 ## Carrier Recall
 
